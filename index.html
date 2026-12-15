@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aplikasi Rapor | Kurikulum Merdeka</title>
+<title>Aplikasi Rapor Kurikulum Merdeka</title>
 <style>
   :root {
     --primary: #1e40af;
@@ -265,7 +265,23 @@
   /* Print: 2 halaman A4 per siswa, huruf tetap terbaca */
   @page {
     size: A4 portrait;
-    margin: 12mm 14mm 12mm 14mm;
+    margin: 12mm 14mm 14mm 14mm;
+    /*
+      Footer 1 baris di pojok kanan bawah:
+      teks identitas dari --rapor-foot (diset JS per siswa) + Hal. N
+      counter(page) di @page mulai dari 1 dan RESET tiap kali window.print()
+      (jadi cetak per siswa = nomor halaman per siswa).
+    */
+    @bottom-right {
+      content: var(--rapor-foot, "") " · Halaman " counter(page);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 8pt;
+      font-style: italic;
+      color: #475569;
+      vertical-align: bottom;
+      padding-top: 2mm;
+      white-space: nowrap;
+    }
   }
   @media print {
     html, body {
@@ -281,11 +297,13 @@
     .main { margin-left: 0 !important; padding: 0 !important; max-width: none !important; width: 100% !important; }
     .page { display: none !important; }
     /* Default: cetak rapor */
-    body:not(.printing-leger):not(.printing-peringkat) #page-cetak { display: block !important; }
+    body:not(.printing-leger):not(.printing-peringkat):not(.printing-sampul) #page-cetak { display: block !important; }
     /* Mode cetak leger (landscape) */
     body.printing-leger #page-leger { display: block !important; }
     /* Mode cetak peringkat */
     body.printing-peringkat #page-peringkat { display: block !important; }
+    /* Mode cetak sampul */
+    body.printing-sampul #page-sampul { display: block !important; }
     body.printing-peringkat #page-peringkat .page-title { display: none !important; }
     body.printing-peringkat #page-peringkat .card {
       box-shadow: none !important;
@@ -359,6 +377,8 @@
       Cetak rapor — jumlah halaman FLEKSIBEL (bukan wajib 2):
       - Konten mengalir alami: 1 mapel atau 15 mapel → halaman menyesuaikan.
       - Break hanya antar siswa (.rapor-sheet), bukan antar "halaman 1/2".
+      - Tabel nilai & kokurikuler BERURUTAN (tanpa page-break paksa) agar
+        tidak ada jarak/halaman kosong saat jumlah mapel bertambah.
       - page-break-inside: auto agar tidak muncul halaman kosong saat overflow.
       - Ukuran font mengikuti pilihan user (--rapor-fs).
     */
@@ -390,10 +410,12 @@
       page-break-inside: auto;
       break-inside: auto;
     }
-    /* Halaman 1 (nilai mapel) selalu diakhiri page-break agar tidak menyatu dengan halaman 2 */
+    /* Jangan paksa page-break setelah tabel nilai:
+       biarkan nilai → kokurikuler/ekskul mengalir berurutan.
+       Browser memecah halaman hanya saat konten overflow (jumlah mapel banyak). */
     .rapor-page-1 {
-      page-break-after: always !important;
-      break-after: page !important;
+      page-break-after: auto !important;
+      break-after: auto !important;
       page-break-before: auto !important;
       break-before: auto !important;
     }
@@ -404,34 +426,55 @@
       break-before: auto !important;
       position: relative !important;
     }
+    /* Header lanjutan & judul bagian menempel rapat setelah tabel nilai */
+    .rapor-lanjutan-header {
+      margin-top: 0.25em !important;
+      margin-bottom: 0.25em !important;
+      page-break-before: auto !important;
+      break-before: auto !important;
+    }
+    .rapor-table tr {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .rapor-section-title {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
 
-    .rapor-header { margin-bottom: 0.5em !important; }
-    .rapor-header h2 { font-size: 1.15em !important; margin: 0 0 0.1em !important; }
-    .rapor-header h3 { font-size: 1em !important; margin: 0 !important; }
+    /* Samakan proporsi cetak dengan pratinjau layar (ikuti --rapor-fs) */
+    .rapor-header { margin-bottom: 0.8em !important; }
+    .rapor-header h2 { font-size: 1.2em !important; margin: 0 0 0.1em !important; }
+    .rapor-header h3 { font-size: 1.04em !important; margin: 0 !important; }
     .rapor-meta {
-      font-size: 0.9em !important;
-      gap: 0.1em 1em !important;
-      margin-bottom: 0.45em !important;
+      font-size: 0.96em !important;
+      gap: 0.15em 1.5em !important;
+      margin-bottom: 0.7em !important;
       grid-template-columns: 1.35fr 1fr !important;
     }
-    .rapor-meta-right { justify-self: end !important; min-width: 11em !important; }
-    .rapor-meta-left b { min-width: 8.8em !important; }
-    .rapor-meta-right b { min-width: 6.8em !important; }
+    .rapor-meta-right { justify-self: end !important; min-width: 12em !important; }
+    .rapor-meta-left b { min-width: 9.2em !important; }
+    .rapor-meta-right b { min-width: 7.2em !important; }
 
-    .rapor-table { margin: 0.3em 0 !important; font-size: 1em !important; }
+    .rapor-table { margin: 0.5em 0 !important; font-size: 1em !important; }
     .rapor-table th, .rapor-table td {
-      padding: 0.22em 0.3em !important;
-      font-size: 0.86em !important;
+      padding: 0.28em 0.36em !important;
+      font-size: 0.88em !important;
     }
-    .rapor-table th { font-size: 0.8em !important; }
-    .rapor-table .nilai { width: 3.8em !important; }
-    .rapor-desc { font-size: 0.82em !important; line-height: 1.3 !important; }
-    .rapor-desc .desc-separator { border-top: 1px solid #64748b !important; margin: 0.2em 0 !important; }
+    .rapor-table th { font-size: 0.84em !important; }
+    .rapor-table .nilai { width: 4.2em !important; }
+    .rapor-desc { font-size: 0.88em !important; line-height: 1.35 !important; }
+    .rapor-desc .desc-separator { border-top: 1px solid #94a3b8 !important; margin: 0.35em 0 !important; }
 
-    .rapor-section-title { font-size: 0.92em !important; margin: 0.45em 0 0.2em !important; }
-    .rapor-lanjutan-header { margin: 0.6em 0 0.35em !important; }
-    .rapor-lanjutan-meta { font-size: 0.68em !important; }
+    .rapor-section-title { font-size: 0.96em !important; margin: 0.6em 0 0.25em !important; }
+    .rapor-lanjutan-header { margin: 0.35em 0 0.25em !important; }
+    .rapor-lanjutan-meta { font-size: 0.72em !important; }
 
+    /* Jarak ekstra sebelum kotak Tanggapan Orang Tua */
+    .rapor-table-tanggapan {
+      margin-top: 1.4em !important;
+      margin-bottom: 0 !important;
+    }
     /* TTD: jaga agar blok tanda tangan tidak terbelah; sediakan ruang QR di kanan bawah */
     .rapor-sign {
       margin-top: 1em !important;
@@ -455,11 +498,16 @@
     }
     .rapor-sign .space { height: 5em !important; }
 
-    /* QR tetap di sudut kanan bawah blok halaman 2 (relatif ke .rapor-page-2) */
+    /* Footer DOM disembunyikan saat cetak — teks 1 baris + Hal. N dari @page @bottom-right.
+       Menghindari tumpukan footer saat banyak siswa di dokumen yang sama. */
+    .rapor-running-footer {
+      display: none !important;
+    }
+    /* QR di pojok kanan bawah halaman 2, sedikit di atas footer */
     .rapor-qr {
       position: absolute !important;
       right: 0 !important;
-      bottom: 0 !important;
+      bottom: 1.4em !important;
       font-size: 0.65em !important;
       line-height: 1.15 !important;
       text-align: center;
@@ -483,7 +531,7 @@
     }
   }
   .rapor-sheet { background: #fff; max-width: 210mm; margin: 0 auto 2rem; padding: 1.25rem 1.75rem; border: 1px solid #cbd5e1; box-shadow: 0 4px 12px rgba(0,0,0,.06); font-size: var(--rapor-fs, 16px); box-sizing: border-box; line-height: 1.4; }
-  .rapor-page { margin-bottom: 1rem; }
+  .rapor-page { margin-bottom: 0.25rem; }
   .rapor-header { text-align: center; margin-bottom: 0.8em; }
   .rapor-header h2 { font-size: 1.2em; margin-bottom: .1rem; }
   .rapor-header h3 { font-size: 1.04em; font-weight: 600; }
@@ -491,6 +539,27 @@
   .rapor-lanjutan-header h3 { font-size: 1.04em; font-weight: 600; margin: 0; }
   .rapor-lanjutan-meta { font-size: 0.72em; color: #64748b; margin-top: 0.2em; font-weight: 400; }
   .rapor-page-2 { position: relative; }
+  /* Footer identitas 1 baris — pojok kanan bawah tiap halaman cetak */
+  .rapor-running-footer {
+    display: block;
+    text-align: right;
+    font-size: 0.72em;
+    font-style: italic;
+    color: #64748b;
+    margin-top: 0.75rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid #e2e8f0;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* Pratinjau layar: tampilkan contoh nomor halaman (hanya screen, tidak menimpa cetak) */
+  @media screen {
+    .rapor-running-footer::after {
+      content: " · Halaman 1";
+    }
+  }
   .rapor-qr {
     position: absolute;
     right: 0;
@@ -748,6 +817,268 @@
   select.mapel-select { min-width: 220px; }
   .empty-state { text-align: center; padding: 2.5rem; color: var(--muted); }
   footer.app-footer { margin-left: 260px; padding: .75rem 1.5rem; font-size: .75rem; color: var(--muted); text-align: center; border-top: 1px solid var(--border); }
+
+  /* ========== SAMPUL RAPOR ========== */
+  .sampul-sheet {
+    background: #fff;
+    max-width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 2rem;
+    padding: 18mm 20mm 16mm;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 16px rgba(0,0,0,.08);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Times New Roman', Times, serif;
+    color: #0f172a;
+    position: relative;
+  }
+  .sampul-logo-wrap {
+    width: 140px;
+    height: 140px;
+    margin: 1.5rem auto 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sampul-logo-wrap img,
+  .sampul-logo-wrap svg {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    display: block;
+  }
+  .sampul-title {
+    text-align: center;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    font-size: 1.55rem;
+    margin: 0 0 0.15rem;
+    line-height: 1.25;
+  }
+  .sampul-subtitle {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin: 0;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+  }
+  .sampul-fields {
+    width: 100%;
+    max-width: 420px;
+    margin: 2.75rem auto 0;
+  }
+  .sampul-field-label {
+    text-align: center;
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+  }
+  .sampul-field-box {
+    border: 1.5px solid #0f172a;
+    padding: 0.45rem 0.75rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+    min-height: 2.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.35rem;
+    background: #fff;
+  }
+  .sampul-footer {
+    margin-top: auto;
+    padding-top: 2.5rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.04em;
+    line-height: 1.45;
+  }
+  /* Halaman identitas sekolah & peserta didik */
+  .sampul-sheet.sampul-identitas {
+    align-items: stretch;
+    font-family: 'Times New Roman', Times, serif;
+    padding: 16mm 18mm 14mm;
+  }
+  .sampul-identitas .ident-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    margin: 0 0 0.15rem;
+    line-height: 1.3;
+  }
+  .sampul-identitas .ident-subtitle {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: 0 0 1.75rem;
+    letter-spacing: 0.04em;
+  }
+  .sampul-identitas .ident-block-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    margin: 0 0 1.25rem;
+    text-transform: uppercase;
+  }
+  .ident-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    margin-bottom: 0.85rem;
+  }
+  .ident-table td {
+    padding: 0.22rem 0.15rem;
+    vertical-align: top;
+    border: none;
+    font-family: 'Times New Roman', Times, serif;
+  }
+  .ident-table .lbl {
+    width: 11.5em;
+    white-space: nowrap;
+  }
+  .ident-table .sep {
+    width: 1.1em;
+    text-align: center;
+  }
+  .ident-table .val {
+    font-weight: 500;
+  }
+  .ident-section {
+    font-weight: 700;
+    margin: 0.9rem 0 0.35rem;
+    font-size: 0.98rem;
+  }
+  .ident-footer {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    width: 100%;
+  }
+  .ident-foto-wrap {
+    flex: 0 0 auto;
+    text-align: center;
+    font-size: 0.72rem;
+    color: #475569;
+  }
+  .ident-foto {
+    width: 3cm;
+    height: 4cm;
+    border: 1.5px solid #0f172a;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  .ident-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .ident-foto-empty {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    text-align: center;
+    line-height: 1.3;
+    padding: 0.35rem;
+  }
+  .ident-foto-label {
+    margin-top: 0.25rem;
+    font-size: 0.7rem;
+    color: #64748b;
+  }
+  .ident-sign {
+    flex: 0 0 auto;
+    min-width: 11em;
+    max-width: 46%;
+    margin-left: auto;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .ident-sign .space {
+    height: 4.2em;
+  }
+  .ident-sign-name {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  @media print {
+    body.printing-sampul #page-sampul { display: block !important; }
+    body.printing-sampul #page-sampul .page-title,
+    body.printing-sampul #page-sampul .card.no-print { display: none !important; }
+    body.printing-sampul .sampul-sheet {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-height: 277mm !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 14mm 16mm 12mm !important;
+      border: none !important;
+      box-shadow: none !important;
+      page-break-after: always;
+      break-after: page;
+      page-break-inside: avoid;
+    }
+    body.printing-sampul .sampul-sheet:last-child {
+      page-break-after: auto !important;
+      break-after: auto !important;
+    }
+    body.printing-sampul .sampul-logo-wrap {
+      width: 130px !important;
+      height: 130px !important;
+      margin: 1.2rem auto 1.5rem !important;
+    }
+    body.printing-sampul .sampul-sheet.sampul-identitas {
+      min-height: 277mm !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    body.printing-sampul .ident-table { font-size: 11pt !important; }
+    body.printing-sampul .ident-table td { padding: 0.18rem 0.1rem !important; }
+    body.printing-sampul .ident-footer {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: flex-end !important;
+      width: 100% !important;
+      margin-top: auto !important;
+      padding-top: 1.2rem !important;
+    }
+    body.printing-sampul .ident-foto {
+      width: 3cm !important;
+      height: 4cm !important;
+      border: 1.5px solid #0f172a !important;
+    }
+    body.printing-sampul .ident-sign {
+      font-size: 11pt !important;
+      text-align: center !important;
+      margin-left: auto !important;
+      min-width: 11em !important;
+    }
+    body.printing-sampul .ident-foto-label { display: none !important; }
+    body.printing-sampul,
+    body.printing-sampul html {
+      width: 210mm !important;
+    }
+  }
 </style>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -765,6 +1096,8 @@
     <a class="nav-item" data-page="leger">📊 Leger / Rekap</a>
     <a class="nav-item" data-page="peringkat">🏆 Peringkat Siswa</a>
     <a class="nav-item" data-page="cetak">🖨️ Cetak Rapor</a>
+    <a class="nav-item" data-page="sampul">📕 Sampul Rapor</a>
+    <a class="nav-item" data-page="aturperingkat">🔒 Atur Peringkat</a>
     <div style="padding:1.5rem 1.25rem .5rem;font-size:.7rem;opacity:.6;border-top:1px solid rgba(255,255,255,.1);margin-top:1rem;">
       Data tersimpan di browser (localStorage).<br>Ekspor/Impor JSON tersedia.<br>©PuputHeriWaskito | 12.12.2026
     </div>
@@ -857,10 +1190,10 @@
       </div>
       <div class="alert alert-info" style="margin-bottom:1rem">
         <strong>Ekspor &amp; Impor data siswa</strong><br>
-        • <strong>Ekspor XLSX</strong> — unduh daftar siswa saat ini (cadangan / template pengisian).<br>
-        • <strong>Impor XLSX</strong> — unggah file Excel berisi data siswa baru. Saat impor Anda bisa memilih
-        <em>gabungkan</em> (tambah/update berdasarkan NISN) atau <em>ganti seluruh daftar</em>
-        (menghapus siswa lama lalu mengisi dari file). Disarankan ekspor dulu sebelum mengganti daftar.
+        • <strong>Ekspor XLSX</strong> — unduh semua isian form siswa (NISN, NIS, nama, TTL, agama, pendidikan sebelumnya, alamat, data orang tua, wali, keterangan kenaikan) sebagai template/cadangan.<br>
+        • <strong>Impor XLSX</strong> — unggah file Excel. Disarankan pakai hasil ekspor agar header kolom cocok. Saat impor bisa memilih
+        <em>gabungkan</em> (tambah/update berdasarkan NISN) atau <em>ganti seluruh daftar</em>.
+        Kolom tambahan di form (ayah/ibu/wali, dll.) ikut terbaca jika header sesuai.
       </div>
       <div class="card" id="siswa-form-card" class="hidden" style="display:none">
         <h2 id="siswa-form-title">Tambah Siswa</h2>
@@ -920,7 +1253,7 @@
         <select id="select-mapel-nilai" class="mapel-select" onchange="renderNilaiTable()"></select>
         <button class="btn btn-success" onclick="saveNilaiCurrent()">💾 Simpan Nilai</button>
         <span id="nilai-status" style="font-size:.85rem;color:var(--muted)"></span>
-        <span style="font-size:.8rem;color:var(--muted);margin-left:.25rem">Nilai Rapor dapat diedit (sumatif menyesuaikan) · 🔒 kunci nilai · arahkan kursor ke S.1, S.2, … untuk melihat TP</span>
+        <span style="font-size:.8rem;color:var(--muted);margin-left:.25rem">Nilai Rapor dapat diedit (sumatif menyesuaikan) · 🔒 kunci agar tidak berubah saat Generate di Atur Peringkat · arahkan kursor ke S.1, S.2, … untuk melihat TP</span>
       </div>
       <div class="card">
         <div class="table-wrap" id="nilai-table-wrap">
@@ -1061,7 +1394,7 @@
       <div class="toolbar no-print">
         <select id="select-siswa-cetak" onchange="previewRapor(); loadKetNaik()"></select>
         <button class="btn btn-primary" onclick="previewRapor()">Tampilkan</button>
-        <button class="btn btn-success" onclick="window.print()">🖨️ Cetak / PDF</button>
+        <button class="btn btn-success" onclick="cetakRaporSatu()">🖨️ Cetak / PDF</button>
         <button class="btn btn-outline" onclick="cetakSemua()">Cetak Semua Siswa</button>
         <span style="margin-left:.5rem;display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;color:var(--muted)">
           <label for="font-size-rapor" style="margin:0;font-weight:600;color:var(--muted)">Ukuran Font:</label>
@@ -1094,6 +1427,47 @@
         </div>
       </div>
       <div id="rapor-preview"></div>
+    </div>
+
+    <!-- SAMPUL RAPOR -->
+    <div id="page-sampul" class="page">
+      <h1 class="page-title no-print">Sampul Rapor</h1>
+      <div class="card no-print">
+        <div class="toolbar" style="flex-wrap:wrap;gap:.75rem;align-items:flex-end">
+          <div>
+            <label>Pilih Siswa</label>
+            <select id="select-siswa-sampul" class="mapel-select" onchange="previewSampul()"></select>
+          </div>
+          <div>
+            <label>Logo Sampul</label>
+            <div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap">
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0">
+                📤 Unggah Logo
+                <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onchange="uploadSampulLogo(event)" style="display:none">
+              </label>
+              <button class="btn btn-outline btn-sm" type="button" onclick="resetSampulLogo()">↺ Logo Default</button>
+            </div>
+          </div>
+          <div>
+            <label>Pas Foto 3×4 (siswa terpilih)</label>
+            <div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap">
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0">
+                📷 Unggah Foto
+                <input type="file" accept="image/png,image/jpeg,image/webp" onchange="uploadSiswaFoto(event)" style="display:none">
+              </label>
+              <button class="btn btn-outline btn-sm" type="button" onclick="resetSiswaFoto()">🗑️ Hapus Foto</button>
+            </div>
+          </div>
+          <div>
+            <button class="btn btn-primary" onclick="printSampul()">🖨️ Cetak Sampul (siswa ini)</button>
+            <button class="btn btn-success" onclick="printSemuaSampul()">🖨️ Cetak Semua Siswa</button>
+          </div>
+        </div>
+        <div class="alert alert-info" style="margin-top:.75rem;margin-bottom:0">
+          Sampul rapor resmi <strong>3 halaman</strong> per siswa: (1) halaman depan, (2) identitas sekolah, (3) identitas peserta didik &amp; orang tua + pas foto 3×4 cm di kiri bawah. Logo &amp; foto tersimpan di penyimpanan lokal browser. Lengkapi data orang tua di menu <strong>Data Siswa</strong>.
+        </div>
+      </div>
+      <div id="sampul-preview"></div>
     </div>
 
     <!-- ATUR PERINGKAT (password) -->
@@ -1224,6 +1598,7 @@ document.querySelectorAll('.nav-item').forEach(el => {
     if (el.dataset.page === 'leger') renderLeger();
     if (el.dataset.page === 'peringkat') renderPeringkat();
     if (el.dataset.page === 'cetak') { fillSiswaSelect(); previewRapor(); applyRaporFontSize(); }
+    if (el.dataset.page === 'sampul') { fillSiswaSelectSampul(); previewSampul(); }
     if (el.dataset.page === 'aturperingkat') renderAturPeringkatPage();
   });
 });
@@ -1294,6 +1669,7 @@ function renderDashboard() {
 const SEKOLAH_FIELDS = [
   ['nama','Nama Sekolah'],['npsn','NPSN'],['alamat','Alamat'],['kodePos','Kode Pos'],
   ['desa','Desa/Kelurahan'],['kecamatan','Kecamatan'],['kabupaten','Kabupaten/Kota'],['provinsi','Provinsi'],
+  ['website','Website'],['email','E-mail'],
   ['kepalaSekolah','Kepala Sekolah'],['nipKepala','NIP Kepala'],['waliKelas','Wali Kelas'],['nipWali','NIP Wali'],
   ['kelas','Kelas'],['fase','Fase'],['semester','Semester'],['tahunAjaran','Tahun Ajaran'],['tempatTanggal','Tempat/Tanggal Rapor']
 ];
@@ -1400,8 +1776,15 @@ function showSiswaForm(s = null) {
   document.getElementById('siswa-form-title').textContent = s ? 'Edit Siswa' : 'Tambah Siswa';
   document.getElementById('siswa-form-card').style.display = 'block';
   const fields = [
-    ['nisn','NISN'],['nama','Nama Lengkap'],['namaPanggilan','Nama Panggilan'],['jk','L/P'],
-    ['tempatLahir','Tempat Lahir'],['tanggalLahir','Tanggal Lahir (YYYY-MM-DD)'],['agama','Agama'],['alamat','Alamat']
+    ['nisn','NISN'],['nis','NIS (opsional)'],['nama','Nama Lengkap'],['namaPanggilan','Nama Panggilan'],['jk','L/P'],
+    ['tempatLahir','Tempat Lahir'],['tanggalLahir','Tanggal Lahir (YYYY-MM-DD)'],['agama','Agama'],
+    ['pendidikanSebelumnya','Pendidikan Sebelumnya'],['alamat','Alamat Peserta Didik'],
+    ['namaAyah','Nama Ayah'],['namaIbu','Nama Ibu'],
+    ['pekerjaanAyah','Pekerjaan Ayah'],['pekerjaanIbu','Pekerjaan Ibu'],
+    ['alamatOrtuJalan','Alamat OT - Jalan'],['alamatOrtuDesa','Alamat OT - Kelurahan/Desa'],
+    ['alamatOrtuKecamatan','Alamat OT - Kecamatan'],['alamatOrtuKabupaten','Alamat OT - Kabupaten/Kota'],
+    ['alamatOrtuProvinsi','Alamat OT - Provinsi'],
+    ['namaWali','Nama Wali (jika ada)'],['pekerjaanWali','Pekerjaan Wali'],['alamatWali','Alamat Wali']
   ];
   // Kolom kenaikan hanya ditampilkan di semester genap
   if (isSemesterGenap()) {
@@ -1434,9 +1817,15 @@ function saveSiswa() {
     return el ? el.value.trim() : '';
   };
   const obj = {
-    nisn: get('nisn'), nama: get('nama'), namaPanggilan: get('namaPanggilan'),
+    nisn: get('nisn'), nis: get('nis'), nama: get('nama'), namaPanggilan: get('namaPanggilan'),
     jk: get('jk'), tempatLahir: get('tempatLahir'), tanggalLahir: get('tanggalLahir'),
-    agama: get('agama'), alamat: get('alamat')
+    agama: get('agama'), pendidikanSebelumnya: get('pendidikanSebelumnya'), alamat: get('alamat'),
+    namaAyah: get('namaAyah'), namaIbu: get('namaIbu'),
+    pekerjaanAyah: get('pekerjaanAyah'), pekerjaanIbu: get('pekerjaanIbu'),
+    alamatOrtuJalan: get('alamatOrtuJalan'), alamatOrtuDesa: get('alamatOrtuDesa'),
+    alamatOrtuKecamatan: get('alamatOrtuKecamatan'), alamatOrtuKabupaten: get('alamatOrtuKabupaten'),
+    alamatOrtuProvinsi: get('alamatOrtuProvinsi'),
+    namaWali: get('namaWali'), pekerjaanWali: get('pekerjaanWali'), alamatWali: get('alamatWali')
   };
   // Keterangan kenaikan hanya diubah jika semester genap (field tampil)
   if (isSemesterGenap()) {
@@ -1474,10 +1863,16 @@ function delSiswa(nisn) {
 
 /* ========== SISWA XLSX ========== */
 const SISWA_XLSX_HEADERS = [
-  'NISN', 'Nama', 'Nama Panggilan', 'L/P', 'Tempat Lahir', 'Tanggal Lahir', 'Agama', 'Alamat', 'Keterangan Kenaikan'
+  'NISN', 'NIS', 'Nama', 'Nama Panggilan', 'L/P', 'Tempat Lahir', 'Tanggal Lahir', 'Agama',
+  'Pendidikan Sebelumnya', 'Alamat', 'Nama Ayah', 'Nama Ibu', 'Pekerjaan Ayah', 'Pekerjaan Ibu',
+  'Alamat OT Jalan', 'Alamat OT Desa', 'Alamat OT Kecamatan', 'Alamat OT Kabupaten', 'Alamat OT Provinsi',
+  'Nama Wali', 'Pekerjaan Wali', 'Alamat Wali', 'Keterangan Kenaikan'
 ];
 const SISWA_XLSX_KEYS = [
-  'nisn', 'nama', 'namaPanggilan', 'jk', 'tempatLahir', 'tanggalLahir', 'agama', 'alamat', 'keteranganKenaikan'
+  'nisn', 'nis', 'nama', 'namaPanggilan', 'jk', 'tempatLahir', 'tanggalLahir', 'agama',
+  'pendidikanSebelumnya', 'alamat', 'namaAyah', 'namaIbu', 'pekerjaanAyah', 'pekerjaanIbu',
+  'alamatOrtuJalan', 'alamatOrtuDesa', 'alamatOrtuKecamatan', 'alamatOrtuKabupaten', 'alamatOrtuProvinsi',
+  'namaWali', 'pekerjaanWali', 'alamatWali', 'keteranganKenaikan'
 ];
 
 function exportSiswaXlsx() {
@@ -1495,8 +1890,11 @@ function exportSiswaXlsx() {
   const ws = XLSX.utils.aoa_to_sheet(rows);
   // lebar kolom sederhana
   ws['!cols'] = [
-    { wch: 14 }, { wch: 28 }, { wch: 18 }, { wch: 6 },
-    { wch: 16 }, { wch: 14 }, { wch: 10 }, { wch: 28 }, { wch: 22 }
+    { wch: 14 }, { wch: 10 }, { wch: 28 }, { wch: 18 }, { wch: 6 },
+    { wch: 16 }, { wch: 14 }, { wch: 10 }, { wch: 16 }, { wch: 28 },
+    { wch: 18 }, { wch: 18 }, { wch: 14 }, { wch: 14 },
+    { wch: 18 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 14 },
+    { wch: 16 }, { wch: 14 }, { wch: 18 }, { wch: 22 }
   ];
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'Siswa');
@@ -1536,46 +1934,94 @@ function importSiswaXlsx(ev) {
       const head = (aoa[0] || []).map(h => String(h).trim().toLowerCase());
       const hasHeader = head.some(h => h.includes('nisn') || h.includes('nama'));
       if (hasHeader) start = 1;
-      // map kolom dari header jika ada
+      // map kolom dari header jika ada (selaras dengan form edit + SISWA_XLSX_KEYS)
       let colMap = null;
       if (hasHeader) {
         colMap = {};
+        // urutan default = urutan ekspor
+        const defaultKeys = SISWA_XLSX_KEYS.slice();
         head.forEach((h, i) => {
-          if (h === 'nisn' || h.includes('nisn')) colMap.nisn = i;
-          else if (h === 'nama' || h === 'nama lengkap' || h.includes('nama lengkap')) colMap.nama = i;
-          else if (h.includes('panggilan')) colMap.namaPanggilan = i;
-          else if (h === 'l/p' || h === 'jk' || h === 'jenis kelamin' || h === 'gender') colMap.jk = i;
-          else if (h.includes('tempat')) colMap.tempatLahir = i;
-          else if (h.includes('tanggal') || h.includes('tgl')) colMap.tanggalLahir = i;
-          else if (h.includes('agama')) colMap.agama = i;
-          else if (h.includes('alamat')) colMap.alamat = i;
-          else if (h.includes('kenaikan') || h.includes('keterangan')) colMap.keteranganKenaikan = i;
+          const raw = String(h || '').trim().toLowerCase().replace(/\s+/g, ' ');
+          if (raw === 'nisn' || raw.includes('nisn')) colMap.nisn = i;
+          else if (raw === 'nis' || raw === 'nis siswa') colMap.nis = i;
+          else if (raw === 'nama' || raw === 'nama lengkap' || raw.startsWith('nama lengkap')) colMap.nama = i;
+          else if (raw.includes('panggilan')) colMap.namaPanggilan = i;
+          else if (raw === 'l/p' || raw === 'jk' || raw === 'jenis kelamin' || raw === 'gender' || raw === 'l / p') colMap.jk = i;
+          else if (raw.includes('tempat') && raw.includes('lahir')) colMap.tempatLahir = i;
+          else if (raw.includes('tempat lahir') || raw === 'tempat lahir') colMap.tempatLahir = i;
+          else if ((raw.includes('tanggal') || raw.includes('tgl')) && raw.includes('lahir')) colMap.tanggalLahir = i;
+          else if (raw.includes('tanggal lahir') || raw === 'tanggal lahir') colMap.tanggalLahir = i;
+          else if (raw === 'agama') colMap.agama = i;
+          else if (raw.includes('pendidikan')) colMap.pendidikanSebelumnya = i;
+          else if (raw.includes('nama ayah') || (raw.includes('ayah') && raw.includes('nama'))) colMap.namaAyah = i;
+          else if (raw.includes('nama ibu') || (raw.includes('ibu') && raw.includes('nama'))) colMap.namaIbu = i;
+          else if (raw.includes('pekerjaan ayah') || (raw.includes('ayah') && (raw.includes('kerja') || raw.includes('pekerjaan')))) colMap.pekerjaanAyah = i;
+          else if (raw.includes('pekerjaan ibu') || (raw.includes('ibu') && (raw.includes('kerja') || raw.includes('pekerjaan')))) colMap.pekerjaanIbu = i;
+          else if (raw.includes('ot jalan') || raw.includes('alamat ot jalan') || raw === 'alamat ot jalan') colMap.alamatOrtuJalan = i;
+          else if (raw.includes('ot desa') || raw.includes('alamat ot desa') || raw.includes('ot kelurahan')) colMap.alamatOrtuDesa = i;
+          else if (raw.includes('ot kecamatan') || raw.includes('alamat ot kecamatan')) colMap.alamatOrtuKecamatan = i;
+          else if (raw.includes('ot kabupaten') || raw.includes('alamat ot kabupaten')) colMap.alamatOrtuKabupaten = i;
+          else if (raw.includes('ot provinsi') || raw.includes('alamat ot provinsi')) colMap.alamatOrtuProvinsi = i;
+          else if (raw.includes('nama wali')) colMap.namaWali = i;
+          else if (raw.includes('pekerjaan wali')) colMap.pekerjaanWali = i;
+          else if (raw.includes('alamat wali')) colMap.alamatWali = i;
+          else if (raw === 'alamat' || raw === 'alamat peserta didik' || raw.includes('alamat peserta')) colMap.alamat = i;
+          else if (raw.includes('kenaikan') || (raw.includes('keterangan') && raw.includes('kenaikan'))) colMap.keteranganKenaikan = i;
+          else if (raw.includes('tempat') && colMap.tempatLahir == null) colMap.tempatLahir = i;
+          else if ((raw.includes('tanggal') || raw.includes('tgl')) && colMap.tanggalLahir == null) colMap.tanggalLahir = i;
+          else if (raw.includes('alamat') && colMap.alamat == null) colMap.alamat = i;
+          else if (raw.includes('keterangan') && colMap.keteranganKenaikan == null) colMap.keteranganKenaikan = i;
         });
         if (colMap.nisn == null) colMap.nisn = 0;
-        if (colMap.nama == null) colMap.nama = 1;
+        if (colMap.nama == null) colMap.nama = defaultKeys.indexOf('nama');
       }
       const imported = [];
       let skipped = 0;
       for (let r = start; r < aoa.length; r++) {
         const row = aoa[r] || [];
         if (!row.length || row.every(c => String(c).trim() === '')) continue;
-        const get = (key, fallbackIdx) => {
-          const idx = colMap && colMap[key] != null ? colMap[key] : fallbackIdx;
+        const keyPos = {};
+        SISWA_XLSX_KEYS.forEach((k, i) => { keyPos[k] = i; });
+        const get = (key) => {
+          let idx;
+          if (colMap) {
+            // hanya ambil kolom yang benar-benar terpetakan dari header
+            if (colMap[key] == null) return '';
+            idx = colMap[key];
+          } else {
+            // tanpa header: ikuti urutan kolom ekspor SISWA_XLSX_KEYS
+            idx = keyPos[key];
+          }
+          if (idx == null || idx < 0) return '';
           return row[idx] != null ? String(row[idx]).trim() : '';
         };
-        const nisn = get('nisn', 0);
-        const nama = get('nama', 1);
+        const nisn = get('nisn');
+        const nama = get('nama');
         if (!nisn || !nama) { skipped++; continue; }
         imported.push({
           nisn: nisn,
+          nis: get('nis'),
           nama: nama,
-          namaPanggilan: get('namaPanggilan', 2),
-          jk: get('jk', 3).toUpperCase().charAt(0) || '',
-          tempatLahir: get('tempatLahir', 4),
-          tanggalLahir: normalizeTanggalXlsx(get('tanggalLahir', 5)),
-          agama: get('agama', 6) || 'Islam',
-          alamat: get('alamat', 7),
-          keteranganKenaikan: get('keteranganKenaikan', 8) || getKenaikanOptions().defaultKet
+          namaPanggilan: get('namaPanggilan'),
+          jk: (get('jk') || '').toUpperCase().charAt(0) || '',
+          tempatLahir: get('tempatLahir'),
+          tanggalLahir: normalizeTanggalXlsx(get('tanggalLahir')),
+          agama: get('agama') || 'Islam',
+          pendidikanSebelumnya: get('pendidikanSebelumnya'),
+          alamat: get('alamat'),
+          namaAyah: get('namaAyah'),
+          namaIbu: get('namaIbu'),
+          pekerjaanAyah: get('pekerjaanAyah'),
+          pekerjaanIbu: get('pekerjaanIbu'),
+          alamatOrtuJalan: get('alamatOrtuJalan'),
+          alamatOrtuDesa: get('alamatOrtuDesa'),
+          alamatOrtuKecamatan: get('alamatOrtuKecamatan'),
+          alamatOrtuKabupaten: get('alamatOrtuKabupaten'),
+          alamatOrtuProvinsi: get('alamatOrtuProvinsi'),
+          namaWali: get('namaWali'),
+          pekerjaanWali: get('pekerjaanWali'),
+          alamatWali: get('alamatWali'),
+          keteranganKenaikan: get('keteranganKenaikan') || getKenaikanOptions().defaultKet
         });
       }
       if (!imported.length) {
@@ -2963,7 +3409,7 @@ function printLeger() {
     setTimeout(() => {
       document.body.classList.remove('printing-leger');
       // Kembalikan ke portrait untuk cetak rapor
-      styleEl.textContent = '@page { size: A4 portrait; margin: 12mm 14mm; }';
+      styleEl.textContent = '@page { size: A4 portrait; margin: 12mm 14mm 14mm 14mm; @bottom-right { content: var(--rapor-foot, "") " · Halaman " counter(page); font-size: 8pt; font-style: italic; color: #475569; } }';
     }, 400);
   }, 150);
 }
@@ -3035,7 +3481,7 @@ function printPeringkat() {
     styleEl.id = 'leger-print-page-style';
     document.head.appendChild(styleEl);
   }
-  styleEl.textContent = '@page { size: A4 portrait; margin: 12mm 14mm; }';
+  styleEl.textContent = '@page { size: A4 portrait; margin: 12mm 14mm 14mm 14mm; @bottom-right { content: var(--rapor-foot, "") " · Halaman " counter(page); font-size: 8pt; font-style: italic; color: #475569; } }';
   document.body.classList.add('printing-peringkat');
   renderPeringkat();
   setTimeout(() => {
@@ -3670,7 +4116,6 @@ function buildRaporHTML(nisn) {
   }
   return `
   <div class="rapor-sheet">
-    <!-- HALAMAN 1: Identitas + Nilai Mapel -->
     <div class="rapor-page rapor-page-1">
       <div class="rapor-header">
         <h2>LAPORAN HASIL BELAJAR</h2>
@@ -3698,12 +4143,7 @@ function buildRaporHTML(nisn) {
       </table>
     </div>
 
-    <!-- HALAMAN 2: Ekskul + Absensi + Kenaikan + TTD -->
     <div class="rapor-page rapor-page-2">
-      <div class="rapor-lanjutan-header">
-        <h4>Lanjutan Rapor — ${esc(toTitleCase(s.nama))}</h4>
-        <div class="rapor-lanjutan-meta">Semester: ${esc(sk.semester)} &nbsp;|&nbsp; Tahun Pelajaran: ${esc(sk.tahunAjaran)}</div>
-      </div>
       <div class="rapor-section-title">Kokurikuler</div>
       <table class="rapor-table">
         <thead>
@@ -3747,7 +4187,7 @@ function buildRaporHTML(nisn) {
           </tbody>
         </table>
       </div>
-      <table class="rapor-table" style="margin:.75rem 0 0">
+      <table class="rapor-table rapor-table-tanggapan" style="margin:1.35rem 0 0">
         <thead><tr><th>Tanggapan Orang Tua / Wali Murid</th></tr></thead>
         <tbody>
           <tr><td class="rapor-box-tanggapan" style="vertical-align:top">&nbsp;</td></tr>
@@ -3792,6 +4232,7 @@ function buildRaporHTML(nisn) {
         return '<div class="rapor-qr"><img src="' + qrUrl + '" alt="QR Rapor" width="110" height="110"></div>';
       })()}
     </div>
+    <div class="rapor-running-footer">${esc(toTitleCase(s.nama))} · Semester: ${esc(sk.semester)} | Tahun Pelajaran: ${esc(sk.tahunAjaran)}</div>
   </div>`;
 }
 function applyRaporFontSize() {
@@ -3804,26 +4245,391 @@ function applyRaporFontSize() {
   // juga set di root agar print media query ikut memakai ukuran yang sama
   document.documentElement.style.setProperty('--rapor-fs', size + 'px');
 }
+/** Set teks footer cetak 1 baris (dipakai di @page via --rapor-foot) */
+function setRaporPrintFooter(nisn) {
+  const s = DB.students.find(x => x.nisn === nisn);
+  const sk = DB.sekolah || {};
+  const nama = s ? toTitleCase(s.nama) : '';
+  const txt = '' + nama + ' · Semester: ' + (sk.semester || '') + ' | Tahun Pelajaran: ' + (sk.tahunAjaran || '');
+  // CSS content string: bungkus dengan tanda kutip
+  const safe = '"' + String(txt).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+  document.documentElement.style.setProperty('--rapor-foot', safe);
+}
+function clearRaporPrintFooter() {
+  document.documentElement.style.removeProperty('--rapor-foot');
+}
+
+/** Cetak preview setelah gambar siap */
+function printRaporPreviewWhenReady(done) {
+  const preview = document.getElementById('rapor-preview');
+  const imgs = Array.from(preview.querySelectorAll('img'));
+  const go = () => {
+    setTimeout(() => {
+      window.print();
+      if (typeof done === 'function') {
+        // afterprint dipanggil browser; done opsional untuk non-queue
+      }
+    }, 200);
+  };
+  if (!imgs.length) { go(); return; }
+  let left = imgs.length;
+  let started = false;
+  const tryGo = () => {
+    if (started) return;
+    left--;
+    if (left <= 0) { started = true; go(); }
+  };
+  imgs.forEach(img => {
+    if (img.complete && img.naturalWidth > 0) tryGo();
+    else {
+      img.addEventListener('load', tryGo, { once: true });
+      img.addEventListener('error', tryGo, { once: true });
+    }
+  });
+  setTimeout(() => { if (!started) { started = true; go(); } }, 8000);
+}
+
 function previewRapor() {
   const nisn = document.getElementById('select-siswa-cetak').value;
   document.getElementById('rapor-preview').innerHTML = buildRaporHTML(nisn);
   applyRaporFontSize();
+  setRaporPrintFooter(nisn);
+}
+
+/** Cetak siswa yang sedang ditampilkan di preview */
+function cetakRaporSatu() {
+  const nisn = document.getElementById('select-siswa-cetak').value;
+  if (!nisn) { alert('Pilih siswa terlebih dahulu.'); return; }
+  previewRapor();
+  setRaporPrintFooter(nisn);
+  printRaporPreviewWhenReady();
+}
+
+/** Antrian cetak semua — 1 siswa = 1 job print → Hal. reset per siswa, footer tidak menumpuk */
+let _raporAllQueue = null;
+function _raporAllAfterPrint() {
+  // lanjut antrian
+  setTimeout(() => {
+    if (_raporAllQueue && _raporAllQueue.length) {
+      _printNextInRaporQueue();
+    } else {
+      window.removeEventListener('afterprint', _raporAllAfterPrint);
+      _raporAllQueue = null;
+      // kembalikan pratinjau semua siswa (opsional: siswa terakhir tetap)
+    }
+  }, 250);
+}
+function _printNextInRaporQueue() {
+  if (!_raporAllQueue || !_raporAllQueue.length) {
+    window.removeEventListener('afterprint', _raporAllAfterPrint);
+    _raporAllQueue = null;
+    return;
+  }
+  const nisn = _raporAllQueue.shift();
+  const total = DB.students.length;
+  const no = total - _raporAllQueue.length;
+  const s = DB.students.find(x => x.nisn === nisn);
+  const status = document.getElementById('nilai-status'); // reuse if visible; optional
+  document.getElementById('rapor-preview').innerHTML = buildRaporHTML(nisn);
+  applyRaporFontSize();
+  setRaporPrintFooter(nisn);
+  // Update judul singkat di document title agar dialog cetak jelas
+  const prevTitle = document.title;
+  document.title = 'Rapor ' + no + '/' + total + ' — ' + (s ? s.nama : nisn);
+  printRaporPreviewWhenReady();
+  // restore title after short delay (afterprint will continue queue)
+  setTimeout(() => { document.title = prevTitle; }, 1000);
 }
 function cetakSemua() {
-  let all = '';
-  DB.students.forEach(s => { all += buildRaporHTML(s.nisn); });
-  const preview = document.getElementById('rapor-preview');
-  preview.innerHTML = all;
-  applyRaporFontSize();
+  if (!DB.students.length) { alert('Belum ada data siswa.'); return; }
+  const n = DB.students.length;
+  if (!confirm('Cetak rapor SEMUA siswa (' + n + ' orang)?\n\nAgar:\n• Footer 1 baris tidak menumpuk\n• Nomor halaman dihitung ulang per siswa (Hal. 1, 2, …)\n\nmaka setiap siswa dicetak terpisah.\nDialog cetak akan muncul ' + n + ' kali berurutan.\n\nLanjutkan?')) return;
 
-  // Tunggu semua gambar QR selesai load agar cetak semua siswa konsisten sampai akhir
+  _raporAllQueue = DB.students.map(s => s.nisn);
+  window.removeEventListener('afterprint', _raporAllAfterPrint);
+  window.addEventListener('afterprint', _raporAllAfterPrint);
+  _printNextInRaporQueue();
+}
+
+/* ========== SAMPUL RAPOR ========== */
+/** SVG default Tut Wuri Handayani (stilisasi resmi untuk sampul) */
+function getDefaultSampulLogoSVG() {
+  return `<svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tut Wuri Handayani">
+  <defs>
+    <linearGradient id="twFlame" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="55%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <!-- Perisai -->
+  <path d="M100 8 L178 38 L178 118 C178 168 140 198 100 212 C60 198 22 168 22 118 L22 38 Z"
+        fill="#fff" stroke="#1e3a8a" stroke-width="4.5"/>
+  <path d="M100 18 L168 44 L168 116 C168 158 135 184 100 196 C65 184 32 158 32 116 L32 44 Z"
+        fill="none" stroke="#1e40af" stroke-width="1.5" opacity=".5"/>
+  <!-- Teks lengkung -->
+  <path id="twArc" d="M48 58 Q100 28 152 58" fill="none"/>
+  <text font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a" letter-spacing="1.5">
+    <textPath href="#twArc" startOffset="50%" text-anchor="middle">TUT WURI HANDAYANI</textPath>
+  </text>
+  <!-- Obor -->
+  <rect x="94" y="78" width="12" height="78" rx="2" fill="#92400e"/>
+  <rect x="97" y="78" width="3" height="78" fill="#b45309" opacity=".4"/>
+  <!-- Api -->
+  <ellipse cx="100" cy="68" rx="22" ry="28" fill="url(#twFlame)"/>
+  <ellipse cx="100" cy="62" rx="12" ry="18" fill="#fef3c7" opacity=".85"/>
+  <!-- Buku terbuka di bawah obor -->
+  <path d="M55 145 Q100 130 145 145 L145 168 Q100 155 55 168 Z" fill="#1e40af"/>
+  <path d="M100 132 L100 160" stroke="#fff" stroke-width="1.5"/>
+  <path d="M62 150 Q100 138 138 150" fill="none" stroke="#93c5fd" stroke-width="1"/>
+  <path d="M65 158 Q100 147 135 158" fill="none" stroke="#93c5fd" stroke-width="1"/>
+  <!-- Sayap kiri -->
+  <path d="M72 95 Q48 88 38 108 Q52 102 70 112 Z" fill="#1e40af" opacity=".9"/>
+  <path d="M70 108 Q50 100 42 118 Q55 112 68 120 Z" fill="#3b82f6" opacity=".75"/>
+  <!-- Sayap kanan -->
+  <path d="M128 95 Q152 88 162 108 Q148 102 130 112 Z" fill="#1e40af" opacity=".9"/>
+  <path d="M130 108 Q150 100 158 118 Q145 112 132 120 Z" fill="#3b82f6" opacity=".75"/>
+</svg>`;
+}
+
+function getSampulLogoHTML() {
+  const logo = (DB.sekolah && DB.sekolah.logoDataUrl) ? DB.sekolah.logoDataUrl : null;
+  if (logo) {
+    return `<img src="${logo}" alt="Logo Sekolah / Tut Wuri Handayani" style="max-width:100%;max-height:100%;object-fit:contain">`;
+  }
+  return getDefaultSampulLogoSVG();
+}
+
+function fillSiswaSelectSampul() {
+  const el = document.getElementById('select-siswa-sampul');
+  if (!el) return;
+  const current = el.value;
+  el.innerHTML = DB.students.map(s =>
+    `<option value="${s.nisn}">${esc(s.nama)}</option>`
+  ).join('');
+  if (current && DB.students.some(s => s.nisn === current)) {
+    el.value = current;
+  }
+}
+
+function formatTanggalID(iso) {
+  if (!iso) return '';
+  const s = String(iso).trim();
+  if (/[a-zA-Z]/.test(s) && !/^\d{4}/.test(s)) return s;
+  const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (!m) {
+    const m2 = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+    if (m2) {
+      const bln = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      const d = parseInt(m2[1],10), mo = parseInt(m2[2],10), y = m2[3];
+      return (bln[mo] ? (d + ' ' + bln[mo] + ' ' + y) : s);
+    }
+    return s;
+  }
+  const bln = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const d = parseInt(m[3],10), mo = parseInt(m[2],10), y = m[1];
+  return bln[mo] ? (d + ' ' + bln[mo] + ' ' + y) : s;
+}
+function dashOr(v) {
+  const t = (v == null ? '' : String(v)).trim();
+  return t === '' ? '-' : t;
+}
+function buildSampulHTML(nisn) {
+  const s = DB.students.find(x => x.nisn === nisn);
+  if (!s) return '';
+  const sk = DB.sekolah || {};
+  const nama = (s.nama || '').toUpperCase();
+  const nisnVal = s.nisn || '';
+  const nisVal = (s.nis || '').trim();
+
+  const page1 = `
+  <div class="sampul-sheet sampul-cover">
+    <div class="sampul-logo-wrap">
+      ${getSampulLogoHTML()}
+    </div>
+    <div class="sampul-title">R A P O R</div>
+    <div class="sampul-subtitle">PESERTA DIDIK</div>
+    <div class="sampul-subtitle">SEKOLAH DASAR</div>
+    <div class="sampul-subtitle">(SD)</div>
+    <div class="sampul-fields">
+      <div class="sampul-field-label">Nama Peserta Didik :</div>
+      <div class="sampul-field-box">${esc(nama)}</div>
+      <div class="sampul-field-label">NISN</div>
+      <div class="sampul-field-box">${esc(nisnVal)}</div>
+    </div>
+    <div class="sampul-footer">
+      KEMENTERIAN PENDIDIKAN DAN KEBUDAYAAN<br>
+      REPUBLIK INDONESIA
+    </div>
+  </div>`;
+
+  const row = (label, val) => `<tr>
+      <td class="lbl">${esc(label)}</td>
+      <td class="sep">:</td>
+      <td class="val">${esc(dashOr(val))}</td>
+    </tr>`;
+
+  const page2 = `
+  <div class="sampul-sheet sampul-identitas">
+    <div class="ident-title">R A P O R</div>
+    <div class="ident-title">PESERTA DIDIK</div>
+    <div class="ident-subtitle">SEKOLAH DASAR ( SD )</div>
+    <table class="ident-table">
+      <tbody>
+        ${row('Nama Sekolah', sk.nama)}
+        ${row('NPSN', sk.npsn)}
+        ${row('Alamat Sekolah', sk.alamat)}
+        ${row('Kode Pos', sk.kodePos)}
+        ${row('Desa / Kelurahan', sk.desa)}
+        ${row('Kecamatan', sk.kecamatan)}
+        ${row('Kabupaten / Kota', sk.kabupaten)}
+        ${row('Provinsi', sk.provinsi)}
+        ${row('Website', sk.website)}
+        ${row('E-mail', sk.email)}
+      </tbody>
+    </table>
+  </div>`;
+
+  const ttl = [s.tempatLahir || '', formatTanggalID(s.tanggalLahir)].filter(Boolean).join(', ');
+  const jkLabel = (String(s.jk || '').toUpperCase() === 'P') ? 'P' : (String(s.jk || '').toUpperCase() === 'L' ? 'L' : dashOr(s.jk));
+  const otJalan = s.alamatOrtuJalan || '';
+  const otDesa = s.alamatOrtuDesa || sk.desa || '';
+  const otKec = s.alamatOrtuKecamatan || sk.kecamatan || '';
+  const otKab = s.alamatOrtuKabupaten || sk.kabupaten || '';
+  const otProv = s.alamatOrtuProvinsi || sk.provinsi || '';
+  const tempatTtd = sk.tempatTanggal || ((sk.desa || sk.kecamatan || '') + ', ........................');
+
+  const page3 = `
+  <div class="sampul-sheet sampul-identitas">
+    <div class="ident-block-title">IDENTITAS PESERTA DIDIK</div>
+    <table class="ident-table">
+      <tbody>
+        ${row('Nama Peserta Didik', s.nama)}
+        ${row('NIS / NISN', (nisVal ? nisVal + ' / ' : '/ ') + nisnVal)}
+        ${row('Tempat, Tanggal Lahir', ttl)}
+        ${row('Jenis Kelamin', jkLabel)}
+        ${row('Agama', s.agama)}
+        ${row('Pendidikan sebelumnya', s.pendidikanSebelumnya)}
+        ${row('Alamat Peserta Didik', s.alamat)}
+      </tbody>
+    </table>
+    <div class="ident-section">Nama Orang Tua</div>
+    <table class="ident-table">
+      <tbody>
+        ${row('Ayah', s.namaAyah)}
+        ${row('Ibu', s.namaIbu)}
+      </tbody>
+    </table>
+    <div class="ident-section">Pekerjaan Orang Tua</div>
+    <table class="ident-table">
+      <tbody>
+        ${row('Ayah', s.pekerjaanAyah)}
+        ${row('Ibu', s.pekerjaanIbu)}
+      </tbody>
+    </table>
+    <div class="ident-section">Alamat Orang Tua</div>
+    <table class="ident-table">
+      <tbody>
+        ${row('Jalan', otJalan)}
+        ${row('Kelurahan/Desa', otDesa)}
+        ${row('Kecamatan', otKec)}
+        ${row('Kabupaten / Kota', otKab)}
+        ${row('Provinsi', otProv)}
+      </tbody>
+    </table>
+    <div class="ident-section">Wali Peserta Didik</div>
+    <table class="ident-table">
+      <tbody>
+        ${row('Nama', s.namaWali)}
+        ${row('Pekerjaan', s.pekerjaanWali)}
+        ${row('Alamat', s.alamatWali)}
+      </tbody>
+    </table>
+    <div class="ident-footer">
+      <div class="ident-foto-wrap">
+        <div class="ident-foto">
+          ${s.fotoDataUrl
+            ? '<img src="' + s.fotoDataUrl + '" alt="Pas foto">'
+            : '<div class="ident-foto-empty">Pas Foto<br>3 × 4 cm</div>'}
+        </div>
+      </div>
+      <div class="ident-sign">
+        <div>${esc(tempatTtd)}</div>
+        <div>Kepala Sekolah,</div>
+        <div class="space"></div>
+        <div class="ident-sign-name">${esc(sk.kepalaSekolah || '')}</div>
+        <div>NIP. ${esc(sk.nipKepala || '')}</div>
+      </div>
+    </div>
+  </div>`;
+
+  return page1 + page2 + page3;
+}
+
+function previewSampul() {
+  const el = document.getElementById('select-siswa-sampul');
+  const preview = document.getElementById('sampul-preview');
+  if (!el || !preview) return;
+  const nisn = el.value;
+  if (!nisn) {
+    preview.innerHTML = '<p class="empty-state">Pilih siswa terlebih dahulu.</p>';
+    return;
+  }
+  preview.innerHTML = buildSampulHTML(nisn);
+}
+
+function printSampul() {
+  const el = document.getElementById('select-siswa-sampul');
+  if (!el || !el.value) {
+    alert('Pilih siswa terlebih dahulu.');
+    return;
+  }
+  previewSampul();
+  let styleEl = document.getElementById('leger-print-page-style');
+  if (!styleEl) {
+    styleEl = document.createElement('style');
+    styleEl.id = 'leger-print-page-style';
+    document.head.appendChild(styleEl);
+  }
+  styleEl.textContent = '@page { size: A4 portrait; margin: 12mm 14mm 14mm 14mm; @bottom-right { content: var(--rapor-foot, "") " · Halaman " counter(page); font-size: 8pt; font-style: italic; color: #475569; } }';
+  document.body.classList.add('printing-sampul');
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => {
+      document.body.classList.remove('printing-sampul');
+    }, 400);
+  }, 200);
+}
+
+function printSemuaSampul() {
+  if (!DB.students.length) {
+    alert('Belum ada data siswa.');
+    return;
+  }
+  const preview = document.getElementById('sampul-preview');
+  if (!preview) return;
+  let all = '';
+  DB.students.forEach(s => { all += buildSampulHTML(s.nisn); });
+  preview.innerHTML = all;
+
+  let styleEl = document.getElementById('leger-print-page-style');
+  if (!styleEl) {
+    styleEl = document.createElement('style');
+    styleEl.id = 'leger-print-page-style';
+    document.head.appendChild(styleEl);
+  }
+  styleEl.textContent = '@page { size: A4 portrait; margin: 12mm 14mm 14mm 14mm; @bottom-right { content: var(--rapor-foot, "") " · Halaman " counter(page); font-size: 8pt; font-style: italic; color: #475569; } }';
+  document.body.classList.add('printing-sampul');
+
   const imgs = Array.from(preview.querySelectorAll('img'));
   const doPrint = () => {
-    // beri sedikit jeda agar layout reflow selesai
     setTimeout(() => window.print(), 200);
   };
   if (!imgs.length) {
-    doPrint();
+    setTimeout(() => {
+      doPrint();
+      setTimeout(() => document.body.classList.remove('printing-sampul'), 500);
+    }, 150);
     return;
   }
   let left = imgs.length;
@@ -3834,23 +4640,105 @@ function cetakSemua() {
     if (left <= 0) {
       printed = true;
       doPrint();
+      setTimeout(() => document.body.classList.remove('printing-sampul'), 600);
     }
   };
   imgs.forEach(img => {
-    if (img.complete && img.naturalWidth > 0) {
-      tryPrint();
-    } else {
+    if (img.complete && img.naturalWidth > 0) tryPrint();
+    else {
       img.addEventListener('load', tryPrint, { once: true });
-      img.addEventListener('error', tryPrint, { once: true }); // tetap cetak meski QR gagal
+      img.addEventListener('error', tryPrint, { once: true });
     }
   });
-  // safety timeout: jika jaringan lambat, cetak tetap jalan
   setTimeout(() => {
     if (!printed) {
       printed = true;
       window.print();
+      setTimeout(() => document.body.classList.remove('printing-sampul'), 600);
     }
-  }, 10000);
+  }, 8000);
+}
+
+function uploadSiswaFoto(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  const sel = document.getElementById('select-siswa-sampul');
+  const nisn = sel ? sel.value : '';
+  if (!file) return;
+  if (!nisn) {
+    alert('Pilih siswa terlebih dahulu.');
+    ev.target.value = '';
+    return;
+  }
+  if (file.size > 2.5 * 1024 * 1024) {
+    alert('Ukuran file maksimal 2,5 MB. Kompres dulu atau pilih gambar lebih kecil.');
+    ev.target.value = '';
+    return;
+  }
+  const s = DB.students.find(x => x.nisn === nisn);
+  if (!s) {
+    alert('Siswa tidak ditemukan.');
+    ev.target.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    s.fotoDataUrl = reader.result;
+    saveDB();
+    previewSampul();
+    alert('Pas foto disimpan untuk ' + (s.nama || nisn) + '.');
+  };
+  reader.onerror = () => alert('Gagal membaca file foto.');
+  reader.readAsDataURL(file);
+  ev.target.value = '';
+}
+function resetSiswaFoto() {
+  const sel = document.getElementById('select-siswa-sampul');
+  const nisn = sel ? sel.value : '';
+  if (!nisn) {
+    alert('Pilih siswa terlebih dahulu.');
+    return;
+  }
+  const s = DB.students.find(x => x.nisn === nisn);
+  if (!s || !s.fotoDataUrl) {
+    alert('Siswa ini belum punya pas foto.');
+    return;
+  }
+  if (!confirm('Hapus pas foto untuk ' + (s.nama || nisn) + '?')) return;
+  delete s.fotoDataUrl;
+  saveDB();
+  previewSampul();
+}
+
+function uploadSampulLogo(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  if (file.size > 2.5 * 1024 * 1024) {
+    alert('Ukuran file maksimal 2,5 MB. Kompres dulu atau pilih gambar lebih kecil.');
+    ev.target.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    if (!DB.sekolah) DB.sekolah = {};
+    DB.sekolah.logoDataUrl = reader.result;
+    saveDB();
+    previewSampul();
+    alert('Logo berhasil disimpan di penyimpanan lokal.');
+  };
+  reader.onerror = () => alert('Gagal membaca file logo.');
+  reader.readAsDataURL(file);
+  ev.target.value = '';
+}
+
+function resetSampulLogo() {
+  if (!DB.sekolah || !DB.sekolah.logoDataUrl) {
+    alert('Saat ini sudah memakai logo default.');
+    return;
+  }
+  if (!confirm('Kembalikan ke logo default Tut Wuri Handayani?')) return;
+  delete DB.sekolah.logoDataUrl;
+  saveDB();
+  previewSampul();
 }
 
 /* ========== UTIL ========== */
