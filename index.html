@@ -778,6 +778,39 @@
   .nilai-th-no { width: 2.2em; min-width: 2.2em; }
   .nilai-th-nama { min-width: 11em; text-align: left !important; white-space: nowrap; }
   .nilai-th-s { min-width: 3.6em; max-width: 4.2em; }
+  /* Warna kolom TP per agama (Pendidikan Agama) */
+  .nilai-th-s.tp-agama-Islam, .nilai-td-s.tp-agama-Islam { background: #dcfce7 !important; color: #14532d; }
+  .nilai-th-s.tp-agama-Kristen, .nilai-td-s.tp-agama-Kristen { background: #dbeafe !important; color: #1e3a8a; }
+  .nilai-th-s.tp-agama-Katolik, .nilai-td-s.tp-agama-Katolik { background: #e0e7ff !important; color: #312e81; }
+  .nilai-th-s.tp-agama-Hindu, .nilai-td-s.tp-agama-Hindu { background: #ffedd5 !important; color: #9a3412; }
+  .nilai-th-s.tp-agama-Buddha, .nilai-td-s.tp-agama-Buddha { background: #fef9c3 !important; color: #854d0e; }
+  .nilai-th-s.tp-agama-Konghucu, .nilai-td-s.tp-agama-Konghucu { background: #ccfbf1 !important; color: #115e59; }
+  .nilai-table tbody tr:nth-child(even) .nilai-td-s.tp-agama-Islam { background: #bbf7d0 !important; }
+  .nilai-table tbody tr:nth-child(even) .nilai-td-s.tp-agama-Kristen { background: #bfdbfe !important; }
+  .nilai-table tbody tr:nth-child(even) .nilai-td-s.tp-agama-Katolik { background: #c7d2fe !important; }
+  .nilai-table tbody tr:nth-child(even) .nilai-td-s.tp-agama-Hindu { background: #fed7aa !important; }
+  .nilai-table tbody tr:nth-child(even) .nilai-td-s.tp-agama-Buddha { background: #fde68a !important; }
+  .nilai-table tbody tr:nth-child(even) .nilai-td-s.tp-agama-Konghucu { background: #99f6e4 !important; }
+  .tp-row-agama {
+    display: flex; gap: .5rem; margin-bottom: .45rem; align-items: center;
+    padding: .4rem .5rem; border-radius: 8px; border: 1px solid var(--border);
+  }
+  .tp-row-agama.tp-agama-Islam { background: #f0fdf4; border-color: #86efac; }
+  .tp-row-agama.tp-agama-Kristen { background: #eff6ff; border-color: #93c5fd; }
+  .tp-row-agama.tp-agama-Katolik { background: #eef2ff; border-color: #a5b4fc; }
+  .tp-row-agama.tp-agama-Hindu { background: #fff7ed; border-color: #fdba74; }
+  .tp-row-agama.tp-agama-Buddha { background: #fefce8; border-color: #fde047; }
+  .tp-row-agama.tp-agama-Konghucu { background: #f0fdfa; border-color: #5eead4; }
+  .tp-agama-badge {
+    display: inline-block; font-size: .68rem; font-weight: 700; padding: .15rem .45rem;
+    border-radius: 999px; white-space: nowrap; letter-spacing: .02em;
+  }
+  .tp-agama-badge.tp-agama-Islam { background: #16a34a; color: #fff; }
+  .tp-agama-badge.tp-agama-Kristen { background: #2563eb; color: #fff; }
+  .tp-agama-badge.tp-agama-Katolik { background: #4f46e5; color: #fff; }
+  .tp-agama-badge.tp-agama-Hindu { background: #ea580c; color: #fff; }
+  .tp-agama-badge.tp-agama-Buddha { background: #ca8a04; color: #fff; }
+  .tp-agama-badge.tp-agama-Konghucu { background: #0d9488; color: #fff; }
   .nilai-th-rata, .nilai-th-sas, .nilai-th-rapor { min-width: 4.2em; }
   .nilai-th-hl { min-width: 4.5em; max-width: 5.5em; white-space: normal; font-size: 0.68rem !important; }
   .nilai-th-rank { min-width: 3.6em; }
@@ -799,16 +832,19 @@
   .btn-lock { min-width: 2.2em; padding: .25rem .4rem; }
   .btn-lock.locked { background: #d97706; color: #fff; border-color: #d97706; }
   .nilai-td-avg { text-align: center; font-weight: 700; }
-  .nilai-td-rapor { text-align: center; font-weight: 700; color: var(--primary); background: #eff6ff; }
+  /* Kolom Nilai Rapor: warna seragam di semua baris (tidak ikut zebra) */
+  .nilai-td-rapor { text-align: center; font-weight: 700; color: var(--primary); background: #eff6ff !important; }
   .nilai-td-hl { text-align: center; font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
   .nilai-td-rank { text-align: center; font-weight: 700; }
   .nilai-td-rank.rank-1 { background: #fef9c3 !important; }
   .nilai-td-rank.rank-2 { background: #f1f5f9 !important; }
   .nilai-td-rank.rank-3 { background: #ffedd5 !important; }
   .nilai-table tbody tr:nth-child(even) td { background: #f8fafc; }
-  .nilai-table tbody tr:nth-child(even) .nilai-td-rapor { background: #dbeafe; }
+  .nilai-table tbody tr:nth-child(even) .nilai-td-rapor { background: #eff6ff !important; }
   .nilai-table tbody tr:hover td { background: #f1f5f9; }
-  .nilai-table tbody tr:hover .nilai-td-rapor { background: #bfdbfe; }
+  .nilai-table tbody tr:hover .nilai-td-rapor { background: #dbeafe !important; }
+  .nilai-table tbody tr:nth-child(even) .score-input-rapor { background: #dbeafe; }
+  .nilai-table tbody tr:hover .score-input-rapor { background: #bfdbfe; }
   .leger-table tbody tr:nth-child(even) td { background: #f8fafc; }
   .leger-table tbody tr:nth-child(even) .leger-td-rata { background: #dbeafe; }
   .leger-table tbody tr:hover td { background: #f1f5f9; }
@@ -1458,9 +1494,25 @@
           <label style="margin:0">Pilih mapel untuk kelola TP:</label>
           <select id="select-mapel-tp" class="mapel-select" onchange="renderTPEditor(); updateMapelFormHint()"></select>
           <button class="btn btn-outline btn-sm" onclick="addTP()">+ TP</button>
+          <span id="tp-agama-add-wrap" class="hidden" style="display:none;align-items:center;gap:.4rem;flex-wrap:wrap">
+            <label style="margin:0;font-size:.8rem;color:var(--muted)">Agama (non-Islam):</label>
+            <select id="select-tp-agama" style="width:auto;min-width:120px;padding:.35rem .5rem;font-size:.85rem">
+              <option value="Kristen">Kristen</option>
+              <option value="Katolik">Katolik</option>
+              <option value="Hindu">Hindu</option>
+              <option value="Buddha">Buddha</option>
+              <option value="Konghucu">Konghucu</option>
+            </select>
+            <button class="btn btn-outline btn-sm" type="button" onclick="addTPAgama()">+ TP Agama</button>
+          </span>
           <button class="btn btn-outline btn-sm" id="btn-undo-tp" onclick="undoRemoveTP()" disabled title="Kembalikan TP yang baru dihapus">↩ Undo Hapus TP</button>
           <span id="tp-undo-status" style="font-size:.8rem;color:var(--muted)"></span>
         </div>
+        <p id="tp-agama-legend" class="hidden" style="display:none;font-size:.82rem;color:var(--muted);margin:.35rem 0 .75rem;line-height:1.45">
+          Mapel <strong>Pendidikan Agama</strong>: tombol <em>+ TP</em> menambah TP Islam (hijau).
+          Tombol <em>+ TP Agama</em> menambah TP agama lain dengan warna kolom berbeda
+          (Kristen biru · Katolik indigo · Hindu oranye · Buddha kuning · Konghucu teal).
+        </p>
         <div id="tp-editor"></div>
         <div style="margin-top:1rem"><button class="btn btn-primary" onclick="saveTPs()">💾 Simpan TP Mapel Ini</button></div>
       </div>
@@ -1478,7 +1530,7 @@
         <select id="select-mapel-nilai" class="mapel-select" onchange="renderNilaiTable()"></select>
         <button class="btn btn-success" onclick="saveNilaiCurrent()">💾 Simpan Nilai</button>
         <span id="nilai-status" style="font-size:.85rem;color:var(--muted)"></span>
-        <span style="font-size:.8rem;color:var(--muted);margin-left:.25rem">Nilai Rapor dapat diedit (sumatif menyesuaikan) · 🔒 kunci agar tidak berubah saat Generate di Atur Peringkat · arahkan kursor ke S.1, S.2, … untuk melihat TP</span>
+        <span style="font-size:.8rem;color:var(--muted);margin-left:.25rem">Nilai Rapor dapat diedit (sumatif menyesuaikan) · 🔒 kunci nilai · arahkan kursor ke S.1, S.2, … untuk melihat TP</span>
       </div>
       <div class="card">
         <div class="table-wrap" id="nilai-table-wrap">
@@ -1776,7 +1828,7 @@
 
 <script>
 /* ========== INITIAL DATA (from Excel) ========== */
-const INITIAL = {"sekolah":{"nama":"UPT SDN 01 GUNUNG LABUHAN","npsn":"10810294","alamat":"Jl. Lintas Sumatera No. 77","kodePos":"34761","desa":"Gunung Labuhan","kecamatan":"Gunung Labuhan","kabupaten":"Way Kanan","provinsi":"Lampung","kepalaSekolah":"Khodijah, S.Pd.SD.","nipKepala":"19710711 199903 2 004","waliKelas":"Deka Diana, S.Pd.","nipWali":"19850816 202521 2 092","kelas":"5","fase":"C","semester":"Ganjil","tahunAjaran":"2026/2027","tempatTanggal":"Gunung Labuhan, 18 Desember 2026"},"students":[{"nisn":"3166997713","nama":"ADDARA NAFILA HENDRIYAN","namaPanggilan":"Addara Nafila Hendriyan","jk":"P","tempatLahir":"KARAWANG","tanggalLahir":"2016-09-11","agama":"Islam","alamat":"JALAN LINTAS SUMATRA"},{"nisn":"3178930656","nama":"AHMAT FIRDAUS","namaPanggilan":"Ahmat Firdaus","jk":"L","tempatLahir":"WAY KANAN","tanggalLahir":"2017-02-08","agama":"Islam","alamat":"DUSUN IV SINDANG SARI"},{"nisn":"3165391791","nama":"AQILA REHANA APRILIA","namaPanggilan":"Aqila Rehana Aprilia","jk":"P","tempatLahir":"BUKIT KEMUNING","tanggalLahir":"2016-04-22","agama":"Islam","alamat":"DUSUN IV SINDANG SARI"},{"nisn":"3177307836","nama":"ATAYA GHANIA","namaPanggilan":"Ataya Ghania","jk":"P","tempatLahir":"WAY KANAN","tanggalLahir":"2017-05-31","agama":"Islam","alamat":"JALAN LINTAS SUMATRA"},{"nisn":"3164240054","nama":"AZIZ MAULANA","namaPanggilan":"Aziz Maulana","jk":"L","tempatLahir":"WAYKANAN","tanggalLahir":"2016-06-01","agama":"Islam","alamat":"DUSUN IV"},{"nisn":"3173050923","nama":"BERI ALFARIZI WIJAYA","namaPanggilan":"Beri Alfarizi Wijaya","jk":"L","tempatLahir":"WAY KANAN","tanggalLahir":"2017-06-03","agama":"Islam","alamat":"LINTAS SUMATRA"},{"nisn":"3164812034","nama":"CHINDI TRI AVIKA","namaPanggilan":"Chindi Tri Avika","jk":"P","tempatLahir":"WAYKANAN","tanggalLahir":"2016-09-20","agama":"Islam","alamat":"DUSUN IV/SINDANG SARI"},{"nisn":"3161491284","nama":"CIKA CANTIKA AIRA","namaPanggilan":"Cika Cantika Aira","jk":"P","tempatLahir":"WAY KANAN","tanggalLahir":"2016-08-19","agama":"Islam","alamat":"SINDANG SARI"},{"nisn":"3168442212","nama":"DANIEL ADITYA NAUFAL","namaPanggilan":"Daniel Aditya Naufal","jk":"L","tempatLahir":"WAY KANAN","tanggalLahir":"2016-12-27","agama":"Islam","alamat":"JL LINTAS SUMATERA"},{"nisn":"3172564354","nama":"DHIVA ODETIYA CLARISA","namaPanggilan":"Dhiva Odetiya Clarisa","jk":"P","tempatLahir":"WAYKANAN","tanggalLahir":"2017-07-01","agama":"Islam","alamat":"LINTAS SUMATRA"},{"nisn":"3162290766","nama":"DINA RAMADHANI","namaPanggilan":"Dina Ramadhani","jk":"P","tempatLahir":"WAY KANAN","tanggalLahir":"2016-06-25","agama":"Islam","alamat":"DUSUN IV SINDANG SARI"},{"nisn":"3166026306","nama":"FANESHA DIKA KIORA","namaPanggilan":"Fanesha Dika Kiora","jk":"P","tempatLahir":"WAY KANAN","tanggalLahir":"2016-12-20","agama":"Islam","alamat":"DUSUN 1 GUNUNG LABUHAN"},{"nisn":"3169750928","nama":"FATAN DESTRIYAN","namaPanggilan":"Fatan Destriyan","jk":"L","tempatLahir":"WAY KANAN","tanggalLahir":"2016-12-25","agama":"Islam","alamat":"DUSUN 1 GUNUNG LABUHAN"},{"nisn":"3173009399","nama":"FIONA CHARLISKA PUTRI","namaPanggilan":"Fiona Charliska Putri","jk":"P","tempatLahir":"WAY KANAN","tanggalLahir":"2017-10-15","agama":"Islam","alamat":"JL LINTAS SUMATERA"},{"nisn":"3163235444","nama":"IRHAM RISKI ALFAHRI","namaPanggilan":"Irham Riski Alfahri","jk":"L","tempatLahir":"WAY KANAN","tanggalLahir":"2016-06-28","agama":"Islam","alamat":"DUSUN IV SINDANG SARI"},{"nisn":"3172865521","nama":"JESSEN MIRZA PAGUSTA","namaPanggilan":"Jessen Mirza Pagusta","jk":"L","tempatLahir":"WAY KANAN","tanggalLahir":"2017-04-04","agama":"Islam","alamat":"DUSUN IV TALANG BAROKAH"},{"nisn":"3173160928","nama":"M. REVAN LAILI FEBRIAN","namaPanggilan":"M. Revan Laili Febrian","jk":"L","tempatLahir":"WAY KANAN","tanggalLahir":"2017-02-19","agama":"Islam","alamat":"DUSUN IV SINDANG SARI"},{"nisn":"3160676353","nama":"MARGA INDRA PRASETYO","namaPanggilan":"Marga Indra Prasetyo","jk":"L","tempatLahir":"BUKIT KEMUNING","tanggalLahir":"2016-03-09","agama":"Islam","alamat":"DUSUN 1 GUNUNG LABUHAN"},{"nisn":"3179969881","nama":"MARSELLA","namaPanggilan":"Marsella","jk":"P","tempatLahir":"WAY KANAN","tanggalLahir":"2017-03-14","agama":"Islam","alamat":"JL LINTAS SUMATERA"},{"nisn":"3172451952","nama":"MEIZA RIA AQUINA","namaPanggilan":"Meiza Ria Aquina","jk":"P","tempatLahir":"WAY KANAN","tanggalLahir":"2017-01-18","agama":"Islam","alamat":"KP.GUNUNG LABUHAN"},{"nisn":"3161802382","nama":"MUHAMMAD WILDAN AR RASYID","namaPanggilan":"Muhammad Wildan Ar Rasyid","jk":"L","tempatLahir":"WAY KANAN","tanggalLahir":"2016-09-02","agama":"Islam","alamat":"DUSUN IV SINDANG SARI"},{"nisn":"3171090906","nama":"NAZLA MISHA","namaPanggilan":"Nazla Misha","jk":"P","tempatLahir":"WAY KANAN","tanggalLahir":"2017-02-23","agama":"Islam","alamat":"DUSUN 1 GUNUNG LABUHAN"},{"nisn":"3162421392","nama":"NAZWA AZZAHRA PUTRI","namaPanggilan":"Nazwa Azzahra Putri","jk":"P","tempatLahir":"WAYKANAN","tanggalLahir":"2016-12-03","agama":"Islam","alamat":"DUSUN IV SINDANG SARI"},{"nisn":"3177241219","nama":"OXCEL OKTAVIA","namaPanggilan":"Oxcel Oktavia","jk":"P","tempatLahir":"TANGERANG","tanggalLahir":"2017-02-20","agama":"Islam","alamat":"KEDAUNG WETAN"},{"nisn":"3173179496","nama":"QONITA FADILLAH","namaPanggilan":"Qonita Fadillah","jk":"P","tempatLahir":"Way Kanan","tanggalLahir":"2017-08-29","agama":"Islam","alamat":"Dusun V"},{"nisn":"3178293708","nama":"RESA AULIA ANGGRAINI","namaPanggilan":"Resa Aulia Anggraini","jk":"P","tempatLahir":"WAY KANAN","tanggalLahir":"2017-01-09","agama":"Islam","alamat":"JL LINTAS SUMATERA"},{"nisn":"3170938638","nama":"RIFAL ARIS SAPUTRA","namaPanggilan":"Rifal Aris Saputra","jk":"L","tempatLahir":"WAY KANAN","tanggalLahir":"2017-03-20","agama":"Islam","alamat":"DUSUN 1 GUNUNG LABUHAN DUSUSN GUNUNG LABUHAN"}],"mapel":[{"id":"M1","nama":"Pendidikan Agama"},{"id":"M2","nama":"Pendidikan Pancasila"},{"id":"M3","nama":"Bahasa Indonesia"},{"id":"M4","nama":"Matematika"},{"id":"M5","nama":"IPAS"},{"id":"M6","nama":"Seni Rupa"},{"id":"M7","nama":"PJOK"},{"id":"M8","nama":"Bahasa Inggris"},{"id":"M9","nama":"Bahasa Lampung"},{"id":"M10","nama":"Pendidikan Anti Korupsi"}],"tps":{"M1":["memahami ayat al-qur'an tentang hidup damai dalam keragaman","memahami makna iman kepada hari akhir beserta tanda-tanda dan hikmahnya","menerapkan sikap bersaudara dan berteman tanpa membeda-bedakan agama","memahami ketentuan dan tata cara ibadah haji serta kurban","meneladani perjuangan dan kepemimpinan khulafaurasyidin","Memahami hak dan kewajiban sebagai warga negara Indonesia, dan menyadari diri sebagai warga negara dunia, sehingga terdorong melakukan dialok antar umat beragama dan kepercayaan","mengenal kisah jatuh bangun bangsa Israel dibawah bimbingan nabi Elia, nabi Amos, nabi Yahya, dan mengenal kisah Yesus."],"M2":["mengenal keragaman budaya indonesia dan menunjukkan sikap bangga serta melestarikan budaya daerah","mengenal karakteristik wilayah tempat tinggal dan mempraktikkan gotong royong di masyarakat"],"M3":["merancang ide wirausaha sederhana dan menjelaskan prosedur kerja secara sistematis","menulis pengalaman pribadi di tempat bersejarah dengan penggunaan ejaan yang tepat","menjelaskan hasil pengamatan lingkungan serta hubungan sebab akibat suatu masalah"],"M4":["mengukur, mengenal jenis sudut, dan melukis sudut menggunakan busur derajat","membandingkan ciri-ciri dan karakteristik berbagai bangun datar segitiga dan segiempat","mengumpulkan, menyajikan, dan menganalisis data dalam bentuk piktogram dan diagram batang","membaca, menulis, dan menentukan komposisi bilangan cacah sampai 1.000.000"],"M5":["mengenal peninggalan sejarah daerah dan kaitannya dengan kondisi masa kini","memahami perubahan masa pubertas dan cara menjaga kesehatan diri secara bijak","memahami sifat-sifat cahaya dan pemanfataannya dalam kehidupan sehari-hari","memahami sifat-sifat bunyi dan perambatannya melalui berbagai medium"],"M6":["membuat karya seni makrame melalui penguasaan berbagai teknik simpul","membuat karya anyaman kreatif dengan menggunakan berbagai bahan dan teknik","menciptakan karya seni rupa kreatif dengan memanfaatkan limbah di lingkungan sekitar","Mampu merancang dan membuat karya makrame sederhana menggunakan teknik simpul dasar sehingga menjadi produk fungsional.","Mampu menjelaskan konsep dasar anyaman, mengidentifikasi jenis bahan, dan mempraktikkan motif anyaman tunggal.","Mampu merancang dan membuat souvenir sederhana 3D dari bahan anyaman dengan teknik melipat dan menyambung."],"M7":["merancang peraturan alternatif dan memodifikasi permainan yang adil serta inklusif","berpartisipasi dalam komunitas kesehatan dan memahami manfaatnya bagi jantung serta mental","memahami risiko gaya hidup digital, label gizi kemasan, dan pemenuhan gizi seimbang","Mampu melakukan gerakan dasar senam lantai seperti guling depan, guling belakang, dan sikap lilin dengan benar."],"M8":["Mengenal kosakata batu yang digunakan untuk menyebutkan bagian-bagian tubuh dan fungsinya","Mengenal kosakata baru untuk menggambarkan manusia, binatang, dan benda-benda lainnya di sekitar.","Mengenal kosakata baru untuk menggambarkan perbandingan antara ciri-ciri manusia, binatang, dan benda-benda lainnya di sekitar","Menggunakan kosakat baru untuk membandingkan dua hingga tiga ciri-ciri manusia, binatang, dan benda-benda di sekitar.","Menggunakan kosakata baru untuk menyebutkan tanggal dan bulan"],"M9":["Mengenal seruit lampung","Membuat kalimat lengkap dan tak lengkap dalam bahasa Lampung","Membuat istilah dan kalimat menggunakan idiom","Menulis dan memhami peribahasa sederhana dengan aksara Lampung"],"M10":["Memahami makna keadilan.","Mengidentifikasi perilaku adil dalam kehidupan sehari-hari","Mengidentifikasi perilaku peduli terhadap aturan yang berlaku dalam kehidupan di rumah, sekolah maupun masyarakat","Memahami pentingnya bertindak berani dalam berbuat kebaikan"]},"scores":{"M1":{"3166997713":{"0":79.0,"1":80.0,"2":81.0,"3":82.0,"4":83.0,"5":null,"6":null},"3178930656":{"0":81.0,"1":82.0,"2":83.0,"3":84.0,"4":85.0,"5":null,"6":null},"3165391791":{"0":79.0,"1":80.0,"2":81.0,"3":82.0,"4":83.0,"5":null,"6":null},"3177307836":{"0":74.0,"1":75.0,"2":76.0,"3":77.0,"4":78.0,"5":null,"6":null},"3164240054":{"0":77.0,"1":78.0,"2":79.0,"3":80.0,"4":81.0,"5":null,"6":null},"3173050923":{"0":79.0,"1":80.0,"2":81.0,"3":82.0,"4":83.0,"5":null,"6":null},"3164812034":{"0":79.0,"1":80.0,"2":81.0,"3":82.0,"4":83.0,"5":null,"6":null},"3161491284":{"0":79.0,"1":80.0,"2":81.0,"3":82.0,"4":83.0,"5":null,"6":null},"3168442212":{"0":79.0,"1":80.0,"2":81.0,"3":82.0,"4":83.0,"5":null,"6":null},"3172564354":{"0":84.0,"1":85.0,"2":86.0,"3":87.0,"4":88.0,"5":null,"6":null},"3162290766":{"0":79.0,"1":80.0,"2":81.0,"3":82.0,"4":83.0,"5":null,"6":null},"3166026306":{"0":77.0,"1":78.0,"2":79.0,"3":80.0,"4":81.0,"5":null,"6":null},"3169750928":{"0":70.0,"1":70.0,"2":71.0,"3":72.0,"4":73.0,"5":null,"6":null},"3173009399":{"0":89.0,"1":90.0,"2":88.0,"3":89.0,"4":89.0,"5":null,"6":null},"3163235444":{"0":82.0,"1":83.0,"2":84.0,"3":85.0,"4":86.0,"5":null,"6":null},"3172865521":{"0":null,"1":null,"2":null,"3":null,"4":null,"5":82.0,"6":83.0},"3173160928":{"0":87.0,"1":88.0,"2":89.0,"3":90.0,"4":91.0,"5":null,"6":null},"3160676353":{"0":86.0,"1":87.0,"2":88.0,"3":89.0,"4":90.0,"5":null,"6":null},"3179969881":{"0":79.0,"1":80.0,"2":81.0,"3":82.0,"4":83.0,"5":null,"6":null},"3172451952":{"0":71.0,"1":72.0,"2":73.0,"3":74.0,"4":75.0,"5":null,"6":null},"3161802382":{"0":77.0,"1":78.0,"2":79.0,"3":80.0,"4":81.0,"5":null,"6":null},"3171090906":{"0":79.0,"1":80.0,"2":81.0,"3":82.0,"4":83.0,"5":null,"6":null},"3162421392":{"0":79.0,"1":80.0,"2":81.0,"3":82.0,"4":83.0,"5":null,"6":null},"3177241219":{"0":79.0,"1":80.0,"2":81.0,"3":80.0,"4":81.0,"5":null,"6":null},"3173179496":{"0":82.0,"1":83.0,"2":84.0,"3":85.0,"4":86.0,"5":null,"6":null},"3178293708":{"0":74.0,"1":75.0,"2":76.0,"3":77.0,"4":78.0,"5":null,"6":null},"3170938638":{"0":null,"1":null,"2":null,"3":null,"4":null,"5":null,"6":null}},"M2":{"3166997713":{"0":80.0,"1":81.0},"3178930656":{"0":82.0,"1":85.0},"3165391791":{"0":80.0,"1":81.0},"3177307836":{"0":74.0,"1":75.0},"3164240054":{"0":72.0,"1":73.0},"3173050923":{"0":82.0,"1":83.0},"3164812034":{"0":79.0,"1":80.0},"3161491284":{"0":80.0,"1":81.0},"3168442212":{"0":81.0,"1":82.0},"3172564354":{"0":81.0,"1":82.0},"3162290766":{"0":79.0,"1":80.0},"3166026306":{"0":79.0,"1":80.0},"3169750928":{"0":72.0,"1":73.0},"3173009399":{"0":82.0,"1":83.0},"3163235444":{"0":81.0,"1":82.0},"3172865521":{"0":80.0,"1":81.0},"3173160928":{"0":82.0,"1":83.0},"3160676353":{"0":82.0,"1":83.0},"3179969881":{"0":79.0,"1":81.0},"3172451952":{"0":72.0,"1":73.0},"3161802382":{"0":80.0,"1":81.0},"3171090906":{"0":79.0,"1":80.0},"3162421392":{"0":79.0,"1":80.0},"3177241219":{"0":80.0,"1":79.0},"3173179496":{"0":80.0,"1":81.0},"3178293708":{"0":79.0,"1":80.0},"3170938638":{"0":null,"1":null}},"M3":{"3166997713":{"0":80.0,"1":81.0,"2":82.0},"3178930656":{"0":82.0,"1":83.0,"2":84.0},"3165391791":{"0":81.0,"1":82.0,"2":83.0},"3177307836":{"0":75.0,"1":76.0,"2":77.0},"3164240054":{"0":71.0,"1":72.0,"2":73.0},"3173050923":{"0":83.0,"1":84.0,"2":85.0},"3164812034":{"0":77.0,"1":78.0,"2":79.0},"3161491284":{"0":77.0,"1":78.0,"2":79.0},"3168442212":{"0":77.0,"1":78.0,"2":79.0},"3172564354":{"0":77.0,"1":78.0,"2":79.0},"3162290766":{"0":77.0,"1":78.0,"2":79.0},"3166026306":{"0":77.0,"1":78.0,"2":79.0},"3169750928":{"0":72.0,"1":73.0,"2":74.0},"3173009399":{"0":84.0,"1":85.0,"2":86.0},"3163235444":{"0":77.0,"1":78.0,"2":79.0},"3172865521":{"0":77.0,"1":78.0,"2":79.0},"3173160928":{"0":77.0,"1":78.0,"2":79.0},"3160676353":{"0":86.0,"1":87.0,"2":85.0},"3179969881":{"0":77.0,"1":78.0,"2":79.0},"3172451952":{"0":72.0,"1":73.0,"2":74.0},"3161802382":{"0":77.0,"1":78.0,"2":79.0},"3171090906":{"0":77.0,"1":78.0,"2":79.0},"3162421392":{"0":77.0,"1":78.0,"2":79.0},"3177241219":{"0":81.0,"1":82.0,"2":80.0},"3173179496":{"0":78.0,"1":79.0,"2":80.0},"3178293708":{"0":77.0,"1":78.0,"2":79.0},"3170938638":{"0":null,"1":null,"2":null}},"M4":{"3166997713":{"0":80.0,"1":79.0,"2":81.0,"3":82.0},"3178930656":{"0":80.0,"1":81.0,"2":82.0,"3":84.0},"3165391791":{"0":79.0,"1":78.0,"2":80.0,"3":81.0},"3177307836":{"0":75.0,"1":74.0,"2":76.0,"3":77.0},"3164240054":{"0":73.0,"1":72.0,"2":74.0,"3":75.0},"3173050923":{"0":87.0,"1":86.0,"2":88.0,"3":89.0},"3164812034":{"0":79.0,"1":78.0,"2":80.0,"3":81.0},"3161491284":{"0":79.0,"1":78.0,"2":80.0,"3":81.0},"3168442212":{"0":80.0,"1":79.0,"2":81.0,"3":82.0},"3172564354":{"0":80.0,"1":79.0,"2":81.0,"3":82.0},"3162290766":{"0":78.0,"1":77.0,"2":79.0,"3":80.0},"3166026306":{"0":80.0,"1":79.0,"2":81.0,"3":82.0},"3169750928":{"0":74.0,"1":73.0,"2":75.0,"3":76.0},"3173009399":{"0":87.0,"1":86.0,"2":88.0,"3":89.0},"3163235444":{"0":85.0,"1":84.0,"2":86.0,"3":87.0},"3172865521":{"0":79.0,"1":78.0,"2":80.0,"3":81.0},"3173160928":{"0":84.0,"1":83.0,"2":85.0,"3":86.0},"3160676353":{"0":86.0,"1":85.0,"2":87.0,"3":88.0},"3179969881":{"0":78.0,"1":79.0,"2":81.0,"3":82.0},"3172451952":{"0":74.0,"1":73.0,"2":75.0,"3":76.0},"3161802382":{"0":80.0,"1":79.0,"2":81.0,"3":82.0},"3171090906":{"0":81.0,"1":80.0,"2":82.0,"3":83.0},"3162421392":{"0":81.0,"1":80.0,"2":82.0,"3":83.0},"3177241219":{"0":85.0,"1":84.0,"2":86.0,"3":85.0},"3173179496":{"0":81.0,"1":80.0,"2":82.0,"3":83.0},"3178293708":{"0":80.0,"1":79.0,"2":81.0,"3":82.0},"3170938638":{"0":null,"1":null,"2":null,"3":null}},"M5":{"3166997713":{"0":79.0,"1":80.0,"2":81.0,"3":82.0},"3178930656":{"0":81.0,"1":82.0,"2":83.0,"3":84.0},"3165391791":{"0":81.0,"1":82.0,"2":83.0,"3":84.0},"3177307836":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3164240054":{"0":71.0,"1":72.0,"2":73.0,"3":74.0},"3173050923":{"0":88.0,"1":89.0,"2":90.0,"3":91.0},"3164812034":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3161491284":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3168442212":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3172564354":{"0":80.0,"1":81.0,"2":82.0,"3":83.0},"3162290766":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3166026306":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3169750928":{"0":71.0,"1":72.0,"2":73.0,"3":74.0},"3173009399":{"0":89.0,"1":90.0,"2":91.0,"3":92.0},"3163235444":{"0":88.0,"1":89.0,"2":87.0,"3":86.0},"3172865521":{"0":79.0,"1":80.0,"2":81.0,"3":82.0},"3173160928":{"0":88.0,"1":89.0,"2":90.0,"3":91.0},"3160676353":{"0":88.0,"1":89.0,"2":90.0,"3":91.0},"3179969881":{"0":84.0,"1":85.0,"2":86.0,"3":87.0},"3172451952":{"0":71.0,"1":72.0,"2":73.0,"3":74.0},"3161802382":{"0":80.0,"1":81.0,"2":82.0,"3":83.0},"3171090906":{"0":80.0,"1":81.0,"2":82.0,"3":83.0},"3162421392":{"0":80.0,"1":81.0,"2":82.0,"3":83.0},"3177241219":{"0":86.0,"1":87.0,"2":88.0,"3":85.0},"3173179496":{"0":81.0,"1":82.0,"2":83.0,"3":84.0},"3178293708":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3170938638":{"0":null,"1":null,"2":null,"3":null}},"M6":{"3166997713":{"0":76.0,"1":77.0,"2":78.0,"3":79.0,"4":80.0,"5":81.0},"3178930656":{"0":86.0,"1":81.0,"2":82.0,"3":83.0,"4":84.0,"5":85.0},"3165391791":{"0":81.0,"1":82.0,"2":83.0,"3":84.0,"4":85.0,"5":86.0},"3177307836":{"0":77.0,"1":78.0,"2":79.0,"3":80.0,"4":81.0,"5":82.0},"3164240054":{"0":77.0,"1":78.0,"2":79.0,"3":80.0,"4":81.0,"5":82.0},"3173050923":{"0":83.0,"1":84.0,"2":85.0,"3":86.0,"4":87.0,"5":88.0},"3164812034":{"0":78.0,"1":79.0,"2":80.0,"3":81.0,"4":82.0,"5":83.0},"3161491284":{"0":78.0,"1":79.0,"2":80.0,"3":81.0,"4":82.0,"5":83.0},"3168442212":{"0":78.0,"1":79.0,"2":80.0,"3":81.0,"4":82.0,"5":83.0},"3172564354":{"0":84.0,"1":85.0,"2":86.0,"3":87.0,"4":88.0,"5":89.0},"3162290766":{"0":80.0,"1":81.0,"2":82.0,"3":83.0,"4":84.0,"5":85.0},"3166026306":{"0":80.0,"1":81.0,"2":82.0,"3":83.0,"4":84.0,"5":85.0},"3169750928":{"0":76.0,"1":77.0,"2":78.0,"3":79.0,"4":80.0,"5":81.0},"3173009399":{"0":84.0,"1":82.0,"2":83.0,"3":84.0,"4":85.0,"5":86.0},"3163235444":{"0":86.0,"1":87.0,"2":88.0,"3":89.0,"4":91.0,"5":91.0},"3172865521":{"0":80.0,"1":81.0,"2":82.0,"3":83.0,"4":84.0,"5":85.0},"3173160928":{"0":80.0,"1":81.0,"2":82.0,"3":83.0,"4":84.0,"5":85.0},"3160676353":{"0":86.0,"1":87.0,"2":88.0,"3":89.0,"4":85.0,"5":84.0},"3179969881":{"0":75.0,"1":82.0,"2":83.0,"3":84.0,"4":85.0,"5":83.0},"3172451952":{"0":74.0,"1":75.0,"2":76.0,"3":77.0,"4":78.0,"5":79.0},"3161802382":{"0":78.0,"1":79.0,"2":80.0,"3":81.0,"4":82.0,"5":83.0},"3171090906":{"0":83.0,"1":84.0,"2":85.0,"3":86.0,"4":87.0,"5":88.0},"3162421392":{"0":80.0,"1":81.0,"2":82.0,"3":83.0,"4":84.0,"5":85.0},"3177241219":{"0":81.0,"1":82.0,"2":83.0,"3":84.0,"4":85.0,"5":80.0},"3173179496":{"0":81.0,"1":82.0,"2":83.0,"3":84.0,"4":85.0,"5":86.0},"3178293708":{"0":78.0,"1":79.0,"2":80.0,"3":81.0,"4":82.0,"5":83.0},"3170938638":{"0":null,"1":null,"2":null,"3":null,"4":null,"5":null}},"M7":{"3166997713":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3178930656":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3165391791":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3177307836":{"0":76.0,"1":77.0,"2":78.0,"3":79.0},"3164240054":{"0":75.0,"1":76.0,"2":77.0,"3":78.0},"3173050923":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3164812034":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3161491284":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3168442212":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3172564354":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3162290766":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3166026306":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3169750928":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3173009399":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3163235444":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3172865521":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3173160928":{"0":79.0,"1":80.0,"2":81.0,"3":82.0},"3160676353":{"0":79.0,"1":80.0,"2":81.0,"3":82.0},"3179969881":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3172451952":{"0":76.0,"1":77.0,"2":78.0,"3":79.0},"3161802382":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3171090906":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3162421392":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3177241219":{"0":76.0,"1":77.0,"2":78.0,"3":75.0},"3173179496":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3178293708":{"0":76.0,"1":77.0,"2":78.0,"3":79.0},"3170938638":{"0":null,"1":null,"2":null,"3":null}},"M8":{"3166997713":{"0":77.0,"1":78.0,"2":79.0,"3":80.0,"4":81.0},"3178930656":{"0":81.0,"1":82.0,"2":83.0,"3":84.0,"4":85.0},"3165391791":{"0":79.0,"1":80.0,"2":81.0,"3":82.0,"4":83.0},"3177307836":{"0":71.0,"1":72.0,"2":73.0,"3":74.0,"4":75.0},"3164240054":{"0":71.0,"1":72.0,"2":73.0,"3":74.0,"4":75.0},"3173050923":{"0":83.0,"1":84.0,"2":85.0,"3":86.0,"4":87.0},"3164812034":{"0":79.0,"1":77.0,"2":78.0,"3":79.0,"4":80.0},"3161491284":{"0":79.0,"1":80.0,"2":81.0,"3":82.0,"4":83.0},"3168442212":{"0":78.0,"1":79.0,"2":80.0,"3":81.0,"4":82.0},"3172564354":{"0":81.0,"1":82.0,"2":83.0,"3":84.0,"4":85.0},"3162290766":{"0":81.0,"1":82.0,"2":83.0,"3":84.0,"4":85.0},"3166026306":{"0":79.0,"1":80.0,"2":81.0,"3":82.0,"4":83.0},"3169750928":{"0":72.0,"1":73.0,"2":74.0,"3":75.0,"4":76.0},"3173009399":{"0":81.0,"1":82.0,"2":83.0,"3":84.0,"4":85.0},"3163235444":{"0":84.0,"1":85.0,"2":86.0,"3":87.0,"4":88.0},"3172865521":{"0":81.0,"1":82.0,"2":83.0,"3":84.0,"4":85.0},"3173160928":{"0":81.0,"1":82.0,"2":83.0,"3":84.0,"4":85.0},"3160676353":{"0":82.0,"1":83.0,"2":84.0,"3":85.0,"4":86.0},"3179969881":{"0":79.0,"1":80.0,"2":81.0,"3":82.0,"4":83.0},"3172451952":{"0":71.0,"1":72.0,"2":73.0,"3":74.0,"4":75.0},"3161802382":{"0":78.0,"1":79.0,"2":80.0,"3":81.0,"4":82.0},"3171090906":{"0":81.0,"1":82.0,"2":83.0,"3":84.0,"4":85.0},"3162421392":{"0":81.0,"1":82.0,"2":83.0,"3":84.0,"4":85.0},"3177241219":{"0":78.0,"1":79.0,"2":80.0,"3":81.0,"4":77.0},"3173179496":{"0":80.0,"1":81.0,"2":82.0,"3":83.0,"4":84.0},"3178293708":{"0":79.0,"1":77.0,"2":78.0,"3":79.0,"4":80.0},"3170938638":{"0":null,"1":null,"2":null,"3":null,"4":null}},"M9":{"3166997713":{"0":79.0,"1":80.0,"2":81.0,"3":82.0},"3178930656":{"0":79.0,"1":80.0,"2":81.0,"3":84.0},"3165391791":{"0":79.0,"1":80.0,"2":81.0,"3":82.0},"3177307836":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3164240054":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3173050923":{"0":84.0,"1":85.0,"2":86.0,"3":87.0},"3164812034":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3161491284":{"0":79.0,"1":80.0,"2":81.0,"3":82.0},"3168442212":{"0":80.0,"1":81.0,"2":82.0,"3":83.0},"3172564354":{"0":80.0,"1":81.0,"2":82.0,"3":83.0},"3162290766":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3166026306":{"0":79.0,"1":80.0,"2":81.0,"3":82.0},"3169750928":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3173009399":{"0":85.0,"1":86.0,"2":87.0,"3":88.0},"3163235444":{"0":83.0,"1":84.0,"2":85.0,"3":86.0},"3172865521":{"0":80.0,"1":81.0,"2":82.0,"3":83.0},"3173160928":{"0":82.0,"1":83.0,"2":84.0,"3":85.0},"3160676353":{"0":84.0,"1":85.0,"2":86.0,"3":87.0},"3179969881":{"0":79.0,"1":80.0,"2":81.0,"3":82.0},"3172451952":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3161802382":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3171090906":{"0":79.0,"1":80.0,"2":81.0,"3":82.0},"3162421392":{"0":79.0,"1":80.0,"2":81.0,"3":82.0},"3177241219":{"0":79.0,"1":80.0,"2":81.0,"3":78.0},"3173179496":{"0":79.0,"1":80.0,"2":81.0,"3":82.0},"3178293708":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3170938638":{"0":null,"1":null,"2":null,"3":null}},"M10":{"3166997713":{"0":83.0,"1":84.0,"2":85.0,"3":86.0},"3178930656":{"0":82.0,"1":83.0,"2":84.0,"3":85.0},"3165391791":{"0":83.0,"1":84.0,"2":85.0,"3":86.0},"3177307836":{"0":74.0,"1":75.0,"2":76.0,"3":77.0},"3164240054":{"0":73.0,"1":74.0,"2":75.0,"3":76.0},"3173050923":{"0":84.0,"1":85.0,"2":86.0,"3":87.0},"3164812034":{"0":81.0,"1":82.0,"2":83.0,"3":84.0},"3161491284":{"0":76.0,"1":77.0,"2":78.0,"3":79.0},"3168442212":{"0":81.0,"1":82.0,"2":83.0,"3":84.0},"3172564354":{"0":84.0,"1":85.0,"2":86.0,"3":87.0},"3162290766":{"0":79.0,"1":80.0,"2":81.0,"3":82.0},"3166026306":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3169750928":{"0":73.0,"1":74.0,"2":75.0,"3":76.0},"3173009399":{"0":88.0,"1":89.0,"2":90.0,"3":91.0},"3163235444":{"0":83.0,"1":84.0,"2":85.0,"3":86.0},"3172865521":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3173160928":{"0":87.0,"1":88.0,"2":89.0,"3":90.0},"3160676353":{"0":86.0,"1":87.0,"2":88.0,"3":89.0},"3179969881":{"0":86.0,"1":87.0,"2":88.0,"3":89.0},"3172451952":{"0":71.0,"1":72.0,"2":73.0,"3":74.0},"3161802382":{"0":78.0,"1":79.0,"2":80.0,"3":81.0},"3171090906":{"0":83.0,"1":84.0,"2":85.0,"3":86.0},"3162421392":{"0":85.0,"1":86.0,"2":87.0,"3":88.0},"3177241219":{"0":87.0,"1":86.0,"2":85.0,"3":84.0},"3173179496":{"0":83.0,"1":84.0,"2":85.0,"3":86.0},"3178293708":{"0":77.0,"1":78.0,"2":79.0,"3":80.0},"3170938638":{"0":null,"1":null,"2":null,"3":null}}}};
+const INITIAL = {"sekolah":{"nama":"SDN Contoh Negeri 01","npsn":"12345678","alamat":"Jl. Pendidikan No. 1","kodePos":"12345","desa":"Contoh Desa","kecamatan":"Contoh Kecamatan","kabupaten":"Contoh Kabupaten","provinsi":"Lampung","kepalaSekolah":"Nama Kepala Sekolah, S.Pd.","nipKepala":"19xxxxxxxx xxxxxx x xxx","waliKelas":"Nama Wali Kelas, S.Pd.","nipWali":"19xxxxxxxx xxxxxx x xxx","kelas":"5","fase":"C","semester":"Ganjil","tahunAjaran":"2026/2027","tempatTanggal":"Contoh Desa, 18 Desember 2026"},"students":[{"nisn":"0123456789","nis":"001","nama":"ANDI PRATAMA","namaPanggilan":"Andi","jk":"L","tempatLahir":"Bandar Lampung","tanggalLahir":"2016-03-15","agama":"Islam","alamat":"Jl. Merdeka No. 10","pendidikanSebelumnya":"TK Melati","namaAyah":"Budi Pratama","namaIbu":"Siti Aminah","pekerjaanAyah":"Wiraswasta","pekerjaanIbu":"Ibu Rumah Tangga","alamatOrtuJalan":"Jl. Merdeka No. 10","alamatOrtuDesa":"Contoh Desa","alamatOrtuKecamatan":"Contoh Kecamatan","alamatOrtuKabupaten":"Contoh Kabupaten","alamatOrtuProvinsi":"Lampung"},{"nisn":"0987654321","nis":"002","nama":"SITI RAHMAWATI","namaPanggilan":"Siti","jk":"P","tempatLahir":"Metro","tanggalLahir":"2016-07-22","agama":"Islam","alamat":"Jl. Melati No. 5","pendidikanSebelumnya":"TK Mawar","namaAyah":"Ahmad Rahmat","namaIbu":"Dewi Lestari","pekerjaanAyah":"Petani","pekerjaanIbu":"Guru","alamatOrtuJalan":"Jl. Melati No. 5","alamatOrtuDesa":"Contoh Desa","alamatOrtuKecamatan":"Contoh Kecamatan","alamatOrtuKabupaten":"Contoh Kabupaten","alamatOrtuProvinsi":"Lampung"},{"nisn":"0112233445","nis":"003","nama":"BUDI SANTOSO","namaPanggilan":"Budi","jk":"L","tempatLahir":"Way Kanan","tanggalLahir":"2016-11-08","agama":"Islam","alamat":"Jl. Pendidikan No. 3","pendidikanSebelumnya":"TK Anggrek","namaAyah":"Joko Santoso","namaIbu":"Rina Wati","pekerjaanAyah":"Karyawan Swasta","pekerjaanIbu":"Ibu Rumah Tangga","alamatOrtuJalan":"Jl. Pendidikan No. 3","alamatOrtuDesa":"Contoh Desa","alamatOrtuKecamatan":"Contoh Kecamatan","alamatOrtuKabupaten":"Contoh Kabupaten","alamatOrtuProvinsi":"Lampung"}],"mapel":[{"id":"M1","nama":"Pendidikan Agama"},{"id":"M2","nama":"Pendidikan Pancasila"},{"id":"M3","nama":"Bahasa Indonesia"},{"id":"M4","nama":"Matematika"},{"id":"M5","nama":"IPAS"},{"id":"M6","nama":"Seni Rupa"},{"id":"M7","nama":"PJOK"},{"id":"M8","nama":"Bahasa Inggris"},{"id":"M9","nama":"Bahasa Lampung"},{"id":"M10","nama":"Pendidikan Anti Korupsi"}],"tps":{"M1":["memahami ayat al-qur'an tentang hidup damai dalam keragaman","memahami makna iman kepada hari akhir beserta tanda-tanda dan hikmahnya","menerapkan sikap bersaudara dan berteman tanpa membeda-bedakan agama","memahami ketentuan dan tata cara ibadah haji serta kurban","meneladani perjuangan dan kepemimpinan khulafaurasyidin"],"M2":["mengenal keragaman budaya indonesia dan menunjukkan sikap bangga serta melestarikan budaya daerah","mengenal karakteristik wilayah tempat tinggal dan mempraktikkan gotong royong di masyarakat"],"M3":["merancang ide wirausaha sederhana dan menjelaskan prosedur kerja secara sistematis","menulis pengalaman pribadi di tempat bersejarah dengan penggunaan ejaan yang tepat","menjelaskan hasil pengamatan lingkungan serta hubungan sebab akibat suatu masalah"],"M4":["mengukur, mengenal jenis sudut, dan melukis sudut menggunakan busur derajat","membandingkan ciri-ciri dan karakteristik berbagai bangun datar segitiga dan segiempat","mengumpulkan, menyajikan, dan menganalisis data dalam bentuk piktogram dan diagram batang","membaca, menulis, dan menentukan komposisi bilangan cacah sampai 1.000.000"],"M5":["mengenal peninggalan sejarah daerah dan kaitannya dengan kondisi masa kini","memahami perubahan masa pubertas dan cara menjaga kesehatan diri secara bijak","memahami sifat-sifat cahaya dan pemanfataannya dalam kehidupan sehari-hari","memahami sifat-sifat bunyi dan perambatannya melalui berbagai medium"],"M6":["membuat karya seni makrame melalui penguasaan berbagai teknik simpul","membuat karya anyaman kreatif dengan menggunakan berbagai bahan dan teknik","menciptakan karya seni rupa kreatif dengan memanfaatkan limbah di lingkungan sekitar","Mampu merancang dan membuat karya makrame sederhana menggunakan teknik simpul dasar sehingga menjadi produk fungsional.","Mampu menjelaskan konsep dasar anyaman, mengidentifikasi jenis bahan, dan mempraktikkan motif anyaman tunggal.","Mampu merancang dan membuat souvenir sederhana 3D dari bahan anyaman dengan teknik melipat dan menyambung."],"M7":["merancang peraturan alternatif dan memodifikasi permainan yang adil serta inklusif","berpartisipasi dalam komunitas kesehatan dan memahami manfaatnya bagi jantung serta mental","memahami risiko gaya hidup digital, label gizi kemasan, dan pemenuhan gizi seimbang","Mampu melakukan gerakan dasar senam lantai seperti guling depan, guling belakang, dan sikap lilin dengan benar."],"M8":["Mengenal kosakata batu yang digunakan untuk menyebutkan bagian-bagian tubuh dan fungsinya","Mengenal kosakata baru untuk menggambarkan manusia, binatang, dan benda-benda lainnya di sekitar.","Mengenal kosakata baru untuk menggambarkan perbandingan antara ciri-ciri manusia, binatang, dan benda-benda lainnya di sekitar","Menggunakan kosakat baru untuk membandingkan dua hingga tiga ciri-ciri manusia, binatang, dan benda-benda di sekitar.","Menggunakan kosakata baru untuk menyebutkan tanggal dan bulan"],"M9":["Mengenal seruit lampung","Membuat kalimat lengkap dan tak lengkap dalam bahasa Lampung","Membuat istilah dan kalimat menggunakan idiom","Menulis dan memhami peribahasa sederhana dengan aksara Lampung"],"M10":["Memahami makna keadilan.","Mengidentifikasi perilaku adil dalam kehidupan sehari-hari","Mengidentifikasi perilaku peduli terhadap aturan yang berlaku dalam kehidupan di rumah, sekolah maupun masyarakat","Memahami pentingnya bertindak berani dalam berbuat kebaikan"]},"scores":{"M1":{"0123456789":{"0":75.0,"1":77.0,"2":79.0,"3":81.0,"4":83.0,"5":85.0,"6":87.0,"sas":80.0},"0987654321":{"0":78.0,"1":80.0,"2":82.0,"3":84.0,"4":86.0,"5":88.0,"6":90.0,"sas":83.0},"0112233445":{"0":81.0,"1":83.0,"2":85.0,"3":87.0,"4":89.0,"5":75.0,"6":77.0,"sas":86.0}},"M2":{"0123456789":{"0":75.0,"1":77.0,"sas":80.0},"0987654321":{"0":78.0,"1":80.0,"sas":83.0},"0112233445":{"0":81.0,"1":83.0,"sas":86.0}},"M3":{"0123456789":{"0":75.0,"1":77.0,"2":79.0,"sas":80.0},"0987654321":{"0":78.0,"1":80.0,"2":82.0,"sas":83.0},"0112233445":{"0":81.0,"1":83.0,"2":85.0,"sas":86.0}},"M4":{"0123456789":{"0":75.0,"1":77.0,"2":79.0,"3":81.0,"sas":80.0},"0987654321":{"0":78.0,"1":80.0,"2":82.0,"3":84.0,"sas":83.0},"0112233445":{"0":81.0,"1":83.0,"2":85.0,"3":87.0,"sas":86.0}},"M5":{"0123456789":{"0":75.0,"1":77.0,"2":79.0,"3":81.0,"sas":80.0},"0987654321":{"0":78.0,"1":80.0,"2":82.0,"3":84.0,"sas":83.0},"0112233445":{"0":81.0,"1":83.0,"2":85.0,"3":87.0,"sas":86.0}},"M6":{"0123456789":{"0":75.0,"1":77.0,"2":79.0,"3":81.0,"4":83.0,"5":85.0,"sas":80.0},"0987654321":{"0":78.0,"1":80.0,"2":82.0,"3":84.0,"4":86.0,"5":88.0,"sas":83.0},"0112233445":{"0":81.0,"1":83.0,"2":85.0,"3":87.0,"4":89.0,"5":75.0,"sas":86.0}},"M7":{"0123456789":{"0":75.0,"1":77.0,"2":79.0,"3":81.0,"sas":80.0},"0987654321":{"0":78.0,"1":80.0,"2":82.0,"3":84.0,"sas":83.0},"0112233445":{"0":81.0,"1":83.0,"2":85.0,"3":87.0,"sas":86.0}},"M8":{"0123456789":{"0":75.0,"1":77.0,"2":79.0,"3":81.0,"4":83.0,"sas":80.0},"0987654321":{"0":78.0,"1":80.0,"2":82.0,"3":84.0,"4":86.0,"sas":83.0},"0112233445":{"0":81.0,"1":83.0,"2":85.0,"3":87.0,"4":89.0,"sas":86.0}},"M9":{"0123456789":{"0":75.0,"1":77.0,"2":79.0,"3":81.0,"sas":80.0},"0987654321":{"0":78.0,"1":80.0,"2":82.0,"3":84.0,"sas":83.0},"0112233445":{"0":81.0,"1":83.0,"2":85.0,"3":87.0,"sas":86.0}},"M10":{"0123456789":{"0":75.0,"1":77.0,"2":79.0,"3":81.0,"sas":80.0},"0987654321":{"0":78.0,"1":80.0,"2":82.0,"3":84.0,"sas":83.0},"0112233445":{"0":81.0,"1":83.0,"2":85.0,"3":87.0,"sas":86.0}}}};
 
 /* ========== STATE ========== */
 let DB = null;
@@ -2510,24 +2562,99 @@ function deleteMapelById(mid) {
   alert('Mapel dihapus.');
 }
 
+/* ========== TP + penanda agama (Pendidikan Agama) ========== */
+const AGAMA_TP_LIST = ['Islam', 'Kristen', 'Katolik', 'Hindu', 'Buddha', 'Konghucu'];
+
+function isMapelPendidikanAgama(midOrNama) {
+  let nama = midOrNama;
+  if (midOrNama && DB && DB.mapel) {
+    const m = DB.mapel.find(x => x.id === midOrNama);
+    if (m) nama = m.nama;
+  }
+  const n = String(nama || '').toLowerCase();
+  return n.includes('pendidikan agama') || n === 'agama' || /^pai\b/.test(n);
+}
+
+/** Normalisasi item TP: string lama → { text, agama } */
+function normalizeTPItem(item, defaultAgama) {
+  if (item != null && typeof item === 'object' && !Array.isArray(item)) {
+    const text = item.text != null ? String(item.text) : (item.tujuan != null ? String(item.tujuan) : '');
+    let agama = item.agama != null ? String(item.agama) : (defaultAgama || '');
+    if (agama && !AGAMA_TP_LIST.includes(agama)) agama = defaultAgama || 'Islam';
+    return { text, agama: agama || (defaultAgama || '') };
+  }
+  return { text: item == null ? '' : String(item), agama: defaultAgama || '' };
+}
+
+function getTPText(item) {
+  return normalizeTPItem(item).text;
+}
+
+function getTPAgama(item, mid) {
+  const def = isMapelPendidikanAgama(mid) ? 'Islam' : '';
+  return normalizeTPItem(item, def).agama || def;
+}
+
+function agamaClass(agama) {
+  if (!agama || !AGAMA_TP_LIST.includes(agama)) return '';
+  return 'tp-agama-' + agama;
+}
+
+function ensureTPObjects(mid) {
+  if (!DB.tps[mid]) DB.tps[mid] = [];
+  const def = isMapelPendidikanAgama(mid) ? 'Islam' : '';
+  DB.tps[mid] = DB.tps[mid].map(it => normalizeTPItem(it, def));
+  return DB.tps[mid];
+}
+
 function renderTPEditor() {
   const mid = document.getElementById('select-mapel-tp')?.value;
   const box = document.getElementById('tp-editor');
+  const agamaWrap = document.getElementById('tp-agama-add-wrap');
+  const legend = document.getElementById('tp-agama-legend');
   if (!box) return;
   if (!mid) {
     box.innerHTML = '<p class="empty-state">Belum ada mapel. Tambah mapel dulu.</p>';
+    if (agamaWrap) { agamaWrap.style.display = 'none'; agamaWrap.classList.add('hidden'); }
+    if (legend) { legend.style.display = 'none'; legend.classList.add('hidden'); }
     return;
   }
-  const list = DB.tps[mid] || [];
-  box.innerHTML = list.length ? list.map((t,i) => `
-    <div style="display:flex;gap:.5rem;margin-bottom:.4rem;align-items:center">
-      <span style="min-width:28px;font-weight:600;color:var(--muted)">S.${i+1}</span>
-      <input id="tp-${i}" value="${esc(t)}" style="flex:1">
+  const isAgama = isMapelPendidikanAgama(mid);
+  if (agamaWrap) {
+    agamaWrap.style.display = isAgama ? 'inline-flex' : 'none';
+    agamaWrap.classList.toggle('hidden', !isAgama);
+  }
+  if (legend) {
+    legend.style.display = isAgama ? 'block' : 'none';
+    legend.classList.toggle('hidden', !isAgama);
+  }
+  const list = ensureTPObjects(mid);
+  if (!list.length) {
+    box.innerHTML = '<p class="empty-state">Belum ada TP. Klik + TP' + (isAgama ? ' (Islam) atau + TP Agama' : '') + ' untuk mapel ini.</p>';
+    return;
+  }
+  box.innerHTML = list.map((raw, i) => {
+    const item = normalizeTPItem(raw, isAgama ? 'Islam' : '');
+    const cls = isAgama ? agamaClass(item.agama || 'Islam') : '';
+    const badge = isAgama
+      ? `<span class="tp-agama-badge ${cls}">${esc(item.agama || 'Islam')}</span>`
+      : '';
+    const agamaSelect = isAgama
+      ? `<select id="tp-agama-${i}" style="width:auto;min-width:110px;padding:.3rem .4rem;font-size:.8rem" title="Agama TP ini">
+          ${AGAMA_TP_LIST.map(a => `<option value="${a}" ${(item.agama || 'Islam') === a ? 'selected' : ''}>${a}</option>`).join('')}
+        </select>`
+      : '';
+    return `<div class="tp-row-agama ${cls}" style="${isAgama ? '' : 'background:#fff;border-color:var(--border)'}">
+      <span style="min-width:28px;font-weight:600;color:var(--muted)">S.${i + 1}</span>
+      ${badge}
+      ${agamaSelect}
+      <input id="tp-${i}" value="${esc(item.text)}" style="flex:1;min-width:120px">
       <button class="btn btn-danger btn-sm" onclick="removeTP(${i})">×</button>
-    </div>`).join('') : '<p class="empty-state">Belum ada TP. Klik + TP untuk mapel ini.</p>';
+    </div>`;
+  }).join('');
 }
 
-/** Stack undo hapus TP: { mid, index, text, at } */
+/** Stack undo hapus TP: { mid, index, item, at } */
 let _tpUndoStack = [];
 
 function updateUndoTPButton() {
@@ -2545,10 +2672,17 @@ function updateUndoTPButton() {
 
 function captureTPInputs(mid) {
   if (!mid || !DB.tps[mid]) return;
+  const isAgama = isMapelPendidikanAgama(mid);
   const n = DB.tps[mid].length;
   for (let i = 0; i < n; i++) {
     const el = document.getElementById('tp-' + i);
-    if (el) DB.tps[mid][i] = el.value;
+    const agEl = document.getElementById('tp-agama-' + i);
+    const prev = normalizeTPItem(DB.tps[mid][i], isAgama ? 'Islam' : '');
+    if (el) prev.text = el.value;
+    if (agEl) prev.agama = agEl.value;
+    else if (!isAgama) prev.agama = '';
+    else if (!prev.agama) prev.agama = 'Islam';
+    DB.tps[mid][i] = isAgama ? { text: prev.text, agama: prev.agama || 'Islam' } : prev.text;
   }
 }
 
@@ -2557,7 +2691,28 @@ function addTP() {
   if (!mid) { alert('Pilih atau tambah mapel terlebih dahulu.'); return; }
   if (!DB.tps[mid]) DB.tps[mid] = [];
   captureTPInputs(mid);
-  DB.tps[mid].push('Tujuan pembelajaran baru');
+  if (isMapelPendidikanAgama(mid)) {
+    DB.tps[mid].push({ text: 'Tujuan pembelajaran baru', agama: 'Islam' });
+  } else {
+    DB.tps[mid].push('Tujuan pembelajaran baru');
+  }
+  renderTPEditor();
+  updateMapelFormHint();
+}
+
+/** Tambah TP untuk agama selain Islam (hanya mapel Pendidikan Agama) */
+function addTPAgama() {
+  const mid = document.getElementById('select-mapel-tp')?.value;
+  if (!mid) { alert('Pilih mapel terlebih dahulu.'); return; }
+  if (!isMapelPendidikanAgama(mid)) {
+    alert('Fitur ini hanya untuk mata pelajaran Pendidikan Agama.');
+    return;
+  }
+  if (!DB.tps[mid]) DB.tps[mid] = [];
+  captureTPInputs(mid);
+  const sel = document.getElementById('select-tp-agama');
+  const agama = (sel && sel.value) ? sel.value : 'Kristen';
+  DB.tps[mid].push({ text: 'Tujuan pembelajaran ' + agama, agama: agama });
   renderTPEditor();
   updateMapelFormHint();
 }
@@ -2566,12 +2721,14 @@ function removeTP(idx) {
   const mid = document.getElementById('select-mapel-tp')?.value;
   if (!mid || !DB.tps[mid]) return;
   captureTPInputs(mid);
-  const text = DB.tps[mid][idx];
-  if (text == null) return;
-  const preview = String(text).trim() || '(kosong)';
+  const item = DB.tps[mid][idx];
+  if (item == null) return;
+  const preview = getTPText(item).trim() || '(kosong)';
   const short = preview.length > 80 ? preview.slice(0, 80) + '…' : preview;
-  if (!confirm('Hapus TP S.' + (idx + 1) + '?\n\n"' + short + '"\n\nAnda dapat mengembalikannya dengan tombol Undo Hapus TP.')) return;
-  _tpUndoStack.push({ mid, index: idx, text, at: Date.now() });
+  const ag = getTPAgama(item, mid);
+  const agLabel = ag ? ' [' + ag + ']' : '';
+  if (!confirm('Hapus TP S.' + (idx + 1) + agLabel + '?\n\n"' + short + '"\n\nAnda dapat mengembalikannya dengan tombol Undo Hapus TP.')) return;
+  _tpUndoStack.push({ mid, index: idx, item: typeof item === 'object' ? Object.assign({}, item) : item, at: Date.now() });
   if (_tpUndoStack.length > 20) _tpUndoStack.shift();
   DB.tps[mid].splice(idx, 1);
   renderTPEditor();
@@ -2585,14 +2742,13 @@ function undoRemoveTP() {
     return;
   }
   const last = _tpUndoStack.pop();
-  const { mid, index, text } = last;
+  const { mid, index, item, text } = last;
+  const restored = item != null ? item : text;
   if (!DB.tps[mid]) DB.tps[mid] = [];
-  // jika user sedang melihat mapel ini, tangkap input dulu
   const cur = document.getElementById('select-mapel-tp')?.value;
   if (cur === mid) captureTPInputs(mid);
   const insertAt = Math.min(Math.max(0, index), DB.tps[mid].length);
-  DB.tps[mid].splice(insertAt, 0, text);
-  // pilih mapel terkait agar terlihat
+  DB.tps[mid].splice(insertAt, 0, restored);
   const sel = document.getElementById('select-mapel-tp');
   if (sel && sel.value !== mid) {
     sel.value = mid;
@@ -2611,13 +2767,16 @@ function undoRemoveTP() {
 function saveTPs() {
   const mid = document.getElementById('select-mapel-tp')?.value;
   if (!mid) { alert('Pilih mapel terlebih dahulu.'); return; }
-  const n = (DB.tps[mid]||[]).length;
+  captureTPInputs(mid);
+  const isAgama = isMapelPendidikanAgama(mid);
   const arr = [];
-  for (let i=0;i<n;i++) {
-    const el = document.getElementById('tp-'+i);
-    if (el) arr.push(el.value.trim());
-  }
-  DB.tps[mid] = arr.filter(Boolean);
+  (DB.tps[mid] || []).forEach(it => {
+    const n = normalizeTPItem(it, isAgama ? 'Islam' : '');
+    if (!n.text.trim()) return;
+    if (isAgama) arr.push({ text: n.text.trim(), agama: n.agama || 'Islam' });
+    else arr.push(n.text.trim());
+  });
+  DB.tps[mid] = arr;
   saveDB();
   renderMapelList();
   renderTPEditor();
@@ -2730,11 +2889,16 @@ function renderNilaiTable() {
     }
   });
 
+  const isAgamaMapel = isMapelPendidikanAgama(mid);
   let html = `<table class="nilai-table"><thead><tr>
     <th class="nilai-th-no">No</th>
     <th class="nilai-th-nama">Nama Siswa</th>`;
   tps.forEach((t, i) => {
-    html += `<th class="nilai-th-s" title="${esc(t)}">S.${i + 1}</th>`;
+    const txt = getTPText(t);
+    const ag = isAgamaMapel ? getTPAgama(t, mid) : '';
+    const cls = ag ? agamaClass(ag) : '';
+    const label = ag && ag !== 'Islam' ? `S.${i + 1}<br><small style="font-weight:600;opacity:.95">${esc(ag)}</small>` : `S.${i + 1}`;
+    html += `<th class="nilai-th-s ${cls}" title="${esc(txt)}${ag ? ' · ' + ag : ''}">${label}</th>`;
   });
   html += `<th class="nilai-th-rata" title="Rata-rata sumatif TP">Rata TP</th>`;
   html += `<th class="nilai-th-sas" title="Sumatif Akhir Semester">SAS</th>`;
@@ -2751,9 +2915,11 @@ function renderNilaiTable() {
     html += `<tr data-row-nisn="${s.nisn}" class="${locked ? 'rapor-locked' : ''}">
       <td class="nilai-td-no">${idx + 1}</td>
       <td class="nilai-td-nama">${esc(toTitleCase(s.nama))}${locked ? ' <span title="Terkunci" style="font-size:.75rem">🔒</span>' : ''}</td>`;
-    tps.forEach((_, i) => {
+    tps.forEach((t, i) => {
       const v = sc[i] != null ? sc[i] : '';
-      html += `<td class="nilai-td-s"><input class="score-input" data-nisn="${s.nisn}" data-i="${i}" type="number" min="0" max="100" step="1" value="${v}" ${dis} oninput="recalcNilaiRow(this)"></td>`;
+      const ag = isAgamaMapel ? getTPAgama(t, mid) : '';
+      const cls = ag ? agamaClass(ag) : '';
+      html += `<td class="nilai-td-s ${cls}"><input class="score-input" data-nisn="${s.nisn}" data-i="${i}" type="number" min="0" max="100" step="1" value="${v}" ${dis} oninput="recalcNilaiRow(this)"></td>`;
     });
     html += `<td class="nilai-td-avg cell-avg-tp">${avgTP != null ? Math.round(avgTP) : '-'}</td>`;
     html += `<td class="nilai-td-s"><input class="score-input score-input-sas" data-nisn="${s.nisn}" data-sas="1" type="number" min="0" max="100" step="1" value="${sas != null ? sas : ''}" ${dis} oninput="recalcNilaiRow(this)"></td>`;
@@ -3587,8 +3753,8 @@ function getHighLow(mid, nisn) {
     if (v <= mn) { mn = v; minI = i; }
   });
   return {
-    high: maxI != null ? tps[maxI] : null,
-    low: minI != null ? tps[minI] : null,
+    high: maxI != null ? getTPText(tps[maxI]) : null,
+    low: minI != null ? getTPText(tps[minI]) : null,
     highScore: maxI != null ? sc[maxI] : null,
     lowScore: minI != null ? sc[minI] : null
   };
@@ -5029,7 +5195,13 @@ function exportJSON() {
   const blob = new Blob([JSON.stringify(DB, null, 2)], {type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'rapor_kelas5_backup.json';
+  // Nama file mengikuti kelas di Data Sekolah, mis. rapor_kelas5_backup.json
+  const kelasRaw = (DB.sekolah && DB.sekolah.kelas != null) ? String(DB.sekolah.kelas).trim() : '';
+  const kelasSafe = (kelasRaw || 'X')
+    .replace(/\s+/g, '')
+    .replace(/[^\w\-]/g, '')
+    .replace(/_+/g, '_') || 'X';
+  a.download = 'rapor_kelas' + kelasSafe + '_backup.json';
   a.click();
 }
 function importJSON(ev) {
